@@ -1,0 +1,375 @@
+
+/* ==========================================
+   JABITA'S CHOICE - DASHBOARD HOME
+========================================== */
+
+.jc-dashboard-home {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+/* PAGE HEADING */
+
+.jc-home-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.jc-home-overline {
+    display: inline-block;
+    color: #A17B48;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.8px;
+    margin-bottom: 9px;
+}
+
+.jc-home-heading h1 {
+    color: #451022;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    margin: 0;
+}
+
+.jc-home-heading p {
+    color: #76645D;
+    font-size: 14px;
+    margin-top: 9px;
+    line-height: 1.7;
+}
+
+/* WELCOME BANNER */
+
+.jc-welcome-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 205px;
+    padding: 35px 40px;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 17px;
+    background: linear-gradient(
+        115deg,
+        #451022 0%,
+        #641B32 48%,
+        #A52D4C 100%
+    );
+    color: #FFF9EF;
+    box-shadow: 0 12px 28px rgba(69, 16, 34, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.jc-welcome-banner:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 17px 32px rgba(69, 16, 34, 0.2);
+}
+
+.jc-welcome-banner > div:first-child {
+    position: relative;
+    z-index: 2;
+    max-width: 580px;
+}
+
+.jc-welcome-banner span {
+    display: inline-block;
+    color: #F4D77C;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 2.2px;
+    margin-bottom: 13px;
+}
+
+.jc-welcome-banner h2 {
+    color: #FFF9EF;
+    font-size: 28px;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+.jc-welcome-banner p {
+    color: #F4E7DC;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 520px;
+    margin-top: 12px;
+}
+
+/* DECORATIVE JC */
+/* 
+.jc-welcome-decoration {
+    position: absolute;
+    z-index: 0;
+    right: 45px;
+    top: -32px;
+    color: rgba(244, 215, 124, 0.13);
+    font-size: 175px;
+    font-weight: 900;
+    letter-spacing: -12px;
+    transform: rotate(-12deg);
+    pointer-events: none;
+    user-select: none;
+} */
+
+/* SPARKLE ICON */
+
+.jc-welcome-sparkle {
+    position: absolute;
+    right: 45px;
+    bottom: 32px;
+    color: #F4D77C;
+    filter: drop-shadow(0 0 9px rgba(244, 215, 124, 0.5));
+    animation: jc-sparkle-float 3s ease-in-out infinite;
+}
+
+@keyframes jc-sparkle-float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-9px) rotate(15deg);
+    }
+}
+
+/* STATISTICS GRID */
+
+.jc-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+/* STAT CARD */
+
+.jc-stat-card {
+    position: relative;
+    min-width: 0;
+    min-height: 175px;
+    padding: 23px;
+    overflow: hidden;
+    background: linear-gradient(
+        145deg,
+        #FFFDF9,
+        #FFF9EF
+    );
+    border: 1px solid #EDE1D2;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(69, 16, 34, 0.045);
+    transition: all 0.3s ease;
+}
+
+.jc-stat-card::after {
+    content: "";
+    position: absolute;
+    width: 105px;
+    height: 105px;
+    right: -35px;
+    bottom: -42px;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        rgba(212, 175, 87, 0.13),
+        rgba(244, 215, 124, 0.03)
+    );
+    transition: transform 0.4s ease;
+    pointer-events: none;
+}
+
+.jc-stat-card:hover {
+    transform: translateY(-6px);
+    border-color: #D4AF57;
+    box-shadow: 0 13px 27px rgba(100, 27, 50, 0.11);
+}
+
+.jc-stat-card:hover::after {
+    transform: scale(1.5);
+}
+
+/* STAT ICON */
+
+.jc-stat-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #641B32;
+    background: linear-gradient(
+        135deg,
+        #FFF0BD,
+        #F3E2B5
+    );
+    border: 1px solid #EBD59C;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.jc-stat-card:hover .jc-stat-icon {
+    color: #FFF9EF;
+    background: linear-gradient(
+        135deg,
+        #641B32,
+        #A52D4C
+    );
+    transform: rotate(-5deg) scale(1.06);
+}
+
+/* STAT VALUE */
+
+.jc-stat-card h3 {
+    position: relative;
+    z-index: 1;
+    color: #641B32;
+    font-size: 30px;
+    font-weight: 850;
+    margin-top: 17px;
+    line-height: 1.2;
+}
+
+.jc-stat-card p {
+    position: relative;
+    z-index: 1;
+    color: #60414B;
+    font-size: 14px;
+    font-weight: 750;
+    margin-top: 6px;
+}
+
+/* STAT ARROW */
+
+.jc-stat-arrow {
+    position: absolute;
+    top: 25px;
+    right: 23px;
+    color: #A17B48;
+    transition: all 0.3s ease;
+}
+
+.jc-stat-card:hover .jc-stat-arrow {
+    color: #641B32;
+    transform: translate(3px, -3px);
+}
+
+/* FIRST STAT CARD HIGHLIGHT */
+
+.jc-stat-card:first-child {
+    background: linear-gradient(
+        135deg,
+        #641B32,
+        #8E2945,
+        #A52D4C
+    );
+    border-color: transparent;
+}
+
+.jc-stat-card:first-child .jc-stat-icon {
+    color: #451022;
+    background: linear-gradient(
+        135deg,
+        #FFF0BD,
+        #D4AF57
+    );
+    border-color: rgba(244, 215, 124, 0.5);
+}
+
+.jc-stat-card:first-child h3 {
+    color: #FFF9EF;
+}
+
+.jc-stat-card:first-child p {
+    color: #F4D77C;
+}
+
+.jc-stat-card:first-child .jc-stat-arrow {
+    color: #F4D77C;
+}
+
+.jc-stat-card:first-child:hover {
+    box-shadow: 0 14px 28px rgba(100, 27, 50, 0.24);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+    .jc-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .jc-welcome-banner {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 650px) {
+    .jc-dashboard-home {
+        gap: 20px;
+    }
+
+    .jc-home-heading h1 {
+        font-size: 24px;
+    }
+
+    .jc-home-heading p {
+        font-size: 13px;
+    }
+
+    .jc-welcome-banner {
+        min-height: 190px;
+        padding: 25px;
+    }
+
+    .jc-welcome-banner h2 {
+        font-size: 22px;
+    }
+
+    .jc-welcome-banner p {
+        font-size: 12px;
+        max-width: 85%;
+    }
+/* 
+    .jc-welcome-decoration {
+        right: 5px;
+        font-size: 115px;
+    } */
+
+    .jc-welcome-sparkle {
+        right: 20px;
+        bottom: 18px;
+    }
+
+    .jc-stats-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .jc-stat-card {
+        min-height: 155px;
+    }
+}
+
+/* CLICKABLE DASHBOARD STAT CARDS */
+
+.jc-stat-card {
+    width: 100%;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    appearance: none;
+}
+
+.jc-stat-card:focus-visible {
+    outline: 3px solid #D4AF57;
+    outline-offset: 4px;
+}
+
+.jc-stat-card:active {
+    transform: scale(0.98);
+}
