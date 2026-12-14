@@ -9,7 +9,7 @@ import DashboardHome from "./pages/DashboardHome";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import ProductCategories from "./pages/categories/ProductCategories";
 import ComingSoon from "./pages/ComingSoon";
-
+import ProductManagement from "./pages/products/ProductManagement";
 const LoginRoute = () => {
     const { admin, loading } = useAuth();
 
@@ -29,7 +29,7 @@ function App() {
                         <Route path="/admin-dashboard" element={<Dashboard />}>
                             <Route index element={<DashboardHome />} />
                             <Route path="categories" element={<ProductCategories />} />
-                            <Route path="products" element={<ComingSoon title="Products Management" description="Manage your product catalogue, images, pricing and inventory." />} />
+                            <Route path="products" element={<ProductManagement />} />
 <Route path="orders" element={<ComingSoon title="Orders Management" description="Manage customer orders, payments, shipping and order status." />} />
 <Route path="customers" element={<ComingSoon title="Customer Management" description="Manage customer profiles, contact details and shopping activity." />} />
 <Route path="reports" element={<ComingSoon title="Reports & Analytics" description="Explore store performance, sales reports and business analytics." />} />

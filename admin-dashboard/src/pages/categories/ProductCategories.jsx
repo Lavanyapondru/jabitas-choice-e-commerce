@@ -163,6 +163,8 @@ const ProductCategories = () => {
 
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
+    const [deleteTarget, setDeleteTarget] = useState(null);
+const [deleting, setDeleting] = useState(false);
 
     // Automatically close success notification after 5 seconds
 useEffect(() => {
@@ -365,29 +367,35 @@ useEffect(() => {
     };
 
     // Delete category
-    const handleDelete = async (category) => {
-        const confirmed = window.confirm(
-            `Are you sure you want to delete "${category.category_name}"?`
+ 
+const handleDelete = (category) => {
+    setError("");
+    setDeleteTarget(category);
+};
+
+const confirmDelete = async () => {
+    if (!deleteTarget) return;
+
+    try {
+        setDeleting(true);
+        setError("");
+
+        await deleteCategory(deleteTarget.id);
+
+        setSuccess("Category deleted successfully.");
+        setDeleteTarget(null);
+
+        await fetchCategories();
+
+    } catch (err) {
+        setError(
+            err.response?.data?.message ||
+            "Unable to delete category."
         );
-
-        if (!confirmed) return;
-
-        try {
-            setError("");
-            setSuccess("");
-
-            await deleteCategory(category.id);
-
-            setSuccess("Category deleted successfully.");
-            await fetchCategories();
-
-        } catch (err) {
-            setError(
-                err.response?.data?.message ||
-                "Unable to delete category."
-            );
-        }
-    };
+    } finally {
+        setDeleting(false);
+    }
+};
 
     // Activate or deactivate category
     const handleStatusChange = async (category) => {
@@ -459,6 +467,7 @@ useEffect(() => {
                     <Plus size={18} />
                     Add Main Category
                 </button>
+                
             </div>
 
             {/* ALERTS */}
@@ -521,6 +530,7 @@ useEffect(() => {
         <button onClick={() => setSuccess("")} aria-label="Dismiss success">
             <X size={16} />
         </button>
+        onClick={() => onDelete(category)}
     </div>
 )}
 
@@ -823,9 +833,71 @@ useEffect(() => {
                 </div>
             )}
 
+        
+        
+{/* DELETE CONFIRMATION MODAL */}
+{deleteTarget && (
+    <div
+        className="pc-delete-overlay"
+        onMouseDown={() => {
+            if (!deleting) setDeleteTarget(null);
+        }}
+    >
+        <div
+            className="pc-delete-modal"
+            onMouseDown={(event) => event.stopPropagation()}
+        >
+            <div className="pc-delete-icon">
+                <Trash2 size={29} />
+            </div>
+
+            <span className="pc-delete-label">
+                CATEGORY MANAGEMENT
+            </span>
+
+            <h2>Delete Category?</h2>
+
+            <p>
+                Are you sure you want to delete
+                <strong> "{deleteTarget.category_name}"</strong>?
+            </p>
+
+            <div className="pc-delete-warning">
+                <AlertCircle size={17} />
+                <span>
+                    This action cannot be undone.
+                    Categories with subcategories cannot be deleted.
+                </span>
+            </div>
+
+            <div className="pc-delete-buttons">
+                <button
+                    type="button"
+                    className="pc-delete-cancel"
+                    onClick={() => setDeleteTarget(null)}
+                    disabled={deleting}
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="button"
+                    className="pc-delete-confirm"
+                    onClick={confirmDelete}
+                    disabled={deleting}
+                >
+                    <Trash2 size={16} />
+                    {deleting ? "Deleting..." : "Delete Category"}
+                </button>
+            </div>
+        </div>
+    </div>
+)}
+
         </div>
     );
 };
+
 
 // Check whether a possible parent is already inside a category's subtree
 function isDescendant(possibleParentId, categoryId, categories) {

@@ -1,0 +1,262 @@
+
+.pfm-dialog .MuiDialog-paper {
+    border: 1px solid #E9DCCF;
+    border-radius: 15px;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.pfm-dialog-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 24px 28px !important;
+    background: linear-gradient(120deg, #FFF9EF, #F8F0E5);
+    border-bottom: 1px solid #E9DCCF;
+}
+
+.pfm-overline {
+    color: #A17B3D;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.pfm-dialog-title h2 {
+    margin: 7px 0 5px;
+    color: #641B32;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.pfm-dialog-title p {
+    margin: 0;
+    color: #79616A;
+    font-size: 13px;
+}
+
+.pfm-close {
+    width: 35px;
+    height: 35px;
+    border: 1px solid #E5D7CC;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #641B32;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.pfm-close:hover {
+    background: #641B32;
+    color: #FFFFFF;
+}
+
+.pfm-dialog-content {
+    padding: 25px 28px !important;
+    background: #FFFCF9;
+}
+
+.pfm-section {
+    margin-bottom: 23px;
+    padding: 22px;
+    border: 1px solid #E9DCCF;
+    border-radius: 11px;
+    background: #FFFFFF;
+}
+
+.pfm-section:last-child {
+    margin-bottom: 0;
+}
+
+.pfm-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 21px;
+}
+
+.pfm-step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: #F8EEDC;
+    color: #641B32;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.pfm-section-heading h3 {
+    margin: 0 0 4px;
+    color: #641B32;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.pfm-section-heading p {
+    margin: 0;
+    color: #89747B;
+    font-size: 12px;
+}
+
+.pfm-grid {
+    display: grid;
+    gap: 18px;
+}
+
+.pfm-grid-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pfm-grid-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pfm-full-width {
+    grid-column: 1 / -1;
+}
+
+.pfm-dialog .MuiInputLabel-root.Mui-focused {
+    color: #8E2945;
+}
+
+.pfm-dialog .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+    border-color: #8E2945;
+    border-width: 1.5px;
+}
+
+.pfm-dialog .MuiCheckbox-root {
+    color: #B69A76;
+}
+
+.pfm-dialog .MuiCheckbox-root.Mui-checked {
+    color: #641B32;
+}
+
+.pfm-label-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.pfm-label-grid .MuiFormControlLabel-root {
+    margin: 0;
+    padding: 9px 11px;
+    border: 1px solid #E9DCCF;
+    border-radius: 8px;
+    background: #FFFCF8;
+    color: #641B32;
+}
+
+.pfm-label-grid .MuiFormControlLabel-label {
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.pfm-hint {
+    margin: 12px 0 0;
+    color: #89747B;
+    font-size: 12px;
+}
+
+.pfm-status-select {
+    max-width: 300px;
+}
+
+.pfm-dialog-actions {
+    gap: 10px;
+    padding: 16px 28px !important;
+    border-top: 1px solid #E9DCCF;
+    background: #FFF9EF;
+}
+
+.pfm-cancel-button {
+    color: #641B32 !important;
+    font-weight: 700 !important;
+    text-transform: none !important;
+}
+
+.pfm-save-button {
+    min-width: 145px !important;
+    padding: 10px 20px !important;
+    border-radius: 8px !important;
+    background: #641B32 !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    text-transform: none !important;
+}
+
+.pfm-save-button:hover {
+    background: #8E2945 !important;
+}
+
+.pfm-loading {
+    display: flex;
+    min-height: 300px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: #641B32;
+}
+
+@media (max-width: 800px) {
+    .pfm-grid-three {
+        grid-template-columns: 1fr;
+    }
+
+    .pfm-label-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .pfm-dialog-title,
+    .pfm-dialog-content {
+        padding: 18px !important;
+    }
+
+    .pfm-section {
+        padding: 16px;
+    }
+
+    .pfm-grid-two,
+    .pfm-label-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pfm-dialog-title h2 {
+        font-size: 20px;
+    }
+}
+.pfm-discount-field .MuiOutlinedInput-root {
+    background: #FFF8E8;
+}
+
+.pfm-discount-field input {
+    color: #24623B;
+    font-weight: 800;
+}
+
+.pfm-offer-preview {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 17px;
+    padding: 13px 16px;
+    border: 1px solid #DCEBDD;
+    border-radius: 8px;
+    background: #F1F8F0;
+}
+
+.pfm-offer-preview strong {
+    color: #24623B;
+    font-size: 14px;
+}
+
+.pfm-offer-preview span {
+    color: #52705A;
+    font-size: 12px;
+}
