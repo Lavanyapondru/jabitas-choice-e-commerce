@@ -1,0 +1,251 @@
+
+.jc-variants-dialog .MuiPaper-root {
+  border-radius: 14px;
+}
+
+.jc-variants-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #641b32;
+  font-weight: 700;
+}
+
+.jc-variants-title .MuiTypography-body2 {
+  color: #9a827d;
+  margin-top: 4px;
+}
+
+.jc-variants-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.jc-add-variant-btn {
+  background: linear-gradient(135deg, #641b32, #8e2945) !important;
+  color: #fff !important;
+  text-transform: none !important;
+}
+
+.jc-add-variant-btn:hover {
+  background: #451022 !important;
+}
+
+.jc-variants-table th {
+  background: #fff9ef;
+  color: #641b32;
+  font-weight: 700;
+}
+
+.jc-variants-table td {
+  color: #45202b;
+}
+
+.jc-variant-color {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.jc-color-preview {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #ddd;
+  flex-shrink: 0;
+}
+
+.jc-edit-icon {
+  color: #8e2945 !important;
+}
+
+.jc-delete-icon {
+  color: #c0392b !important;
+}
+
+.jc-variants-loading,
+.jc-variants-empty {
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  color: #9a827d;
+}
+
+.jc-variant-form {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid #eadbd4;
+  border-radius: 12px;
+  background: #fffaf4;
+}
+
+.jc-variant-form h6 {
+  color: #641b32;
+  font-weight: 700;
+}
+
+.jc-color-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.jc-color-input input[type="color"] {
+  width: 48px;
+  height: 48px;
+  padding: 3px;
+  border: 1px solid #eadbd4;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.jc-variant-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* =====================================
+   PRODUCT VARIANT IMAGE GALLERY
+===================================== */
+
+.jc-gallery-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #641B32;
+  border-bottom: 1px solid #eee4d8;
+}
+
+.jc-gallery-upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 0;
+  margin-bottom: 12px;
+}
+
+.jc-gallery-upload-btn {
+  background: linear-gradient(135deg, #641B32, #8E2945) !important;
+  color: #fff !important;
+  text-transform: none !important;
+  border-radius: 8px !important;
+}
+
+.jc-gallery-upload-btn:hover {
+  background: #451022 !important;
+}
+
+.jc-gallery-loading,
+.jc-gallery-empty {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #9A827D;
+}
+
+.jc-gallery-empty svg {
+  font-size: 42px;
+  color: #D4AF57;
+}
+
+.jc-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 18px;
+  padding: 12px 0;
+}
+
+.jc-gallery-card {
+  overflow: hidden;
+  border: 1px solid #eadfda;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.jc-gallery-image-wrap {
+  position: relative;
+  height: 190px;
+  background: #F8F4ED;
+}
+
+.jc-gallery-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.jc-primary-label {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #D4AF57;
+  color: #451022;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.jc-gallery-card-actions {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 5px;
+  border-top: 1px solid #f0e8df;
+}
+
+.jc-gallery-card-actions .MuiIconButton-root {
+  color: #641B32;
+}
+
+.jc-gallery-card-actions .MuiIconButton-root.Mui-disabled {
+  color: #c9bdb8;
+}
+
+.jc-gallery-order {
+  display: block;
+  padding: 0 10px 10px;
+  color: #9A827D;
+}
+.jc-gallery-embedded {
+  margin-top: 24px;
+  padding: 20px;
+  background: #fffaf3;
+  border: 1px solid #eadfce;
+  border-radius: 12px;
+}
+
+.jc-gallery-embedded .jc-gallery-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.jc-gallery-embedded .jc-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+}
+
+.jc-gallery-embedded .jc-gallery-card {
+  min-width: 0;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #eadfce;
+  border-radius: 10px;
+}

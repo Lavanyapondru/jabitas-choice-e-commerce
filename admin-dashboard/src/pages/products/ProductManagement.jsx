@@ -6,22 +6,37 @@ import {
 } from "material-react-table";
 
 import {
-    Box,
-    Chip,
-    IconButton,
-    Tooltip
+  Box,
+  Button,
+  IconButton,
+  Tooltip,
+  Switch,
+  FormControlLabel,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Typography,
+  Divider,
 } from "@mui/material";
 
 import {
-    Refresh,
-    Visibility,
-     Edit
+  Refresh,
+  Visibility,
+  Edit,
+  Close,
 } from "@mui/icons-material";
 
-import { getAllProducts } from "../../services/productService";
-import ProductFormModal from "../../components/products/ProductFormModal";
+import {
+  getAllProducts,
+  getProductById,
+  updateProduct,
+} from "../../services/productService";
+// import ProductFormModal from "../../components/products/ProductFormModal";
+import ProductVariants from "../../components/products/ProductVariants";
+// import { Button } from "@mui/material";
 import "./ProductManagement.css";
-
+import AddProduct from "../../components/products/AddProduct/AddProduct";
 const getImageUrl = (imagePath) => {
     if (!imagePath) return null;
 
@@ -48,6 +63,11 @@ const ProductManagement = () => {
     const [statusFilter, setStatusFilter] = useState("all");
     const [formOpen, setFormOpen] = useState(false);
     const [selectedProductId, setSelectedProductId] = useState(null);
+    const [variantsOpen, setVariantsOpen] = useState(false);
+const [selectedProduct, setSelectedProduct] = useState(null);
+const [showAddProduct, setShowAddProduct] = useState(false);
+const [viewingProduct, setViewingProduct] = useState(null);
+const [statusUpdatingId, setStatusUpdatingId] = useState(null);
     const fetchProducts = async (showRefresh = false) => {
         try {
             if (showRefresh) {
@@ -112,6 +132,53 @@ const ProductManagement = () => {
             return matchesSearch && matchesStatus;
         });
     }, [products, searchText, statusFilter]);
+const handleStatusToggle = async (product) => {
+  const newStatus =
+    product.status === "active" ? "inactive" : "active";
+
+  try {
+    setStatusUpdatingId(product.id);
+
+    const response = await getProductById(product.id);
+
+    // Your GET by ID API returns { success, message, data }
+    const current = response.data;
+
+const payload = {
+  category_id: current.category_id,
+  product_title: current.product_title,
+  product_code: current.product_code,
+  description: current.description || "",
+
+  pricing_mode: current.pricing_mode,
+
+  mrp: Number(current.mrp),
+  sale_price: Number(current.sale_price),
+  discount_percentage: Number(current.discount_percentage || 0),
+
+  is_bestseller: Boolean(current.is_bestseller),
+  is_buy_one_get_one: Boolean(current.is_buy_one_get_one),
+  is_featured: Boolean(current.is_featured),
+  is_new_arrival: Boolean(current.is_new_arrival),
+
+  status: newStatus,
+};
+
+    await updateProduct(product.id, payload);
+
+    await fetchProducts(true);
+
+  } catch (error) {
+    console.error("Status update error:", error.response?.data || error);
+
+    alert(
+      error.response?.data?.message ||
+      "Unable to update product status."
+    );
+  } finally {
+    setStatusUpdatingId(null);
+  }
+};
 
     const columns = useMemo(
         () => [
@@ -119,33 +186,45 @@ const ProductManagement = () => {
                 accessorKey: "product_title",
                 header: "PRODUCT",
                 size: 280,
-                Cell: ({ row }) => {
-                    const product = row.original;
-                    const imageUrl = getImageUrl(product.primary_image);
+            Cell: ({ row }) => {
+  const product = row.original;
+  const imageUrl = getImageUrl(product.primary_image);
 
-                    return (
-                        <div className="pm-product-cell">
-                            <div className="pm-product-image">
-                                {imageUrl ? (
-                                    <img
-                                        src={imageUrl}
-                                        alt={product.product_title}
-                                        onError={(e) => {
-                                            e.currentTarget.style.display = "none";
-                                        }}
-                                    />
-                                ) : (
-                                    <span>JC</span>
-                                )}
-                            </div>
+  return (
+    <div
+      className="pm-product-cell pm-product-clickable"
+      role="button"
+      tabIndex={0}
+      onClick={() => setViewingProduct(product)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setViewingProduct(product);
+        }
+      }}
+      title="View product details"
+    >
+      <div className="pm-product-image">
+        {imageUrl ? (
+          <img
+            src={imageUrl}
+            alt={product.product_title}
+            onError={(e) => {
+              e.currentTarget.style.display = "none";
+            }}
+          />
+        ) : (
+          <span>JC</span>
+        )}
+      </div>
 
-                            <div className="pm-product-info">
-                                <strong>{product.product_title}</strong>
-                                <span>{product.product_code}</span>
-                            </div>
-                        </div>
-                    );
-                }
+      <div className="pm-product-info">
+        <strong>{product.product_title}</strong>
+        <span>{product.product_code}</span>
+      </div>
+    </div>
+  );
+}
             },
             {
                 accessorKey: "category_name",
@@ -156,15 +235,15 @@ const ProductManagement = () => {
                     </span>
                 )
             },
-            {
-                accessorKey: "mrp",
-                header: "MRP",
-                Cell: ({ cell }) => (
-                    <span className="pm-mrp">
-                        {formatPrice(cell.getValue())}
-                    </span>
-                )
-            },
+            // {
+            //     accessorKey: "mrp",
+            //     header: "MRP",
+            //     Cell: ({ cell }) => (
+            //         <span className="pm-mrp">
+            //             {formatPrice(cell.getValue())}
+            //         </span>
+            //     )
+            // },
             {
                 accessorKey: "discount_percentage",
                 header: "DISCOUNT",
@@ -201,19 +280,44 @@ const ProductManagement = () => {
                     </span>
                 )
             },
-            {
-                accessorKey: "status",
-                header: "STATUS",
-                Cell: ({ cell }) => {
-                    const status = cell.getValue();
+          {
+  accessorKey: "status",
+  header: "STATUS",
+  Cell: ({ row }) => {
+    const product = row.original;
+    const isActive = product.status === "active";
+    const isDraft = product.status === "draft";
 
-                    return (
-                        <span className={`pm-status ${status}`}>
-                            {status}
-                        </span>
-                    );
-                }
+    return (
+      <FormControlLabel
+        sx={{ m: 0 }}
+        control={
+          <Switch
+            checked={isActive}
+            disabled={
+              isDraft ||
+              statusUpdatingId === product.id
             }
+            onChange={() => handleStatusToggle(product)}
+            sx={{
+              "& .MuiSwitch-switchBase.Mui-checked": {
+                color: "#641B32",
+              },
+              "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track": {
+                backgroundColor: "#8E2945",
+              },
+            }}
+          />
+        }
+        label={
+          <span className={`pm-status ${product.status}`}>
+            {isDraft ? "Draft" : isActive ? "Active" : "Inactive"}
+          </span>
+        }
+      />
+    );
+  },
+}
         ],
         []
     );
@@ -237,17 +341,44 @@ const ProductManagement = () => {
 positionActionsColumn: "last",
 
 renderRowActions: ({ row }) => (
-    <Tooltip title="Edit product">
-        <IconButton
-            onClick={() => {
-                setSelectedProductId(row.original.id);
-                setFormOpen(true);
-            }}
-            sx={{ color: "#641B32" }}
-        >
-            <Edit fontSize="small" />
-        </IconButton>
+  <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
+
+    <Tooltip title="Edit Product">
+      <IconButton
+        size="small"
+        sx={{ color: "#8E2945" }}
+        onClick={() => {
+          setViewingProduct(null);
+          setSelectedProductId(row.original.id);
+          setShowAddProduct(true);
+        }}
+      >
+        <Edit />
+      </IconButton>
     </Tooltip>
+
+    <Tooltip title="View Product">
+      <IconButton
+        size="small"
+        sx={{ color: "#641B32" }}
+        onClick={() => setViewingProduct(row.original)}
+      >
+        <Visibility />
+      </IconButton>
+    </Tooltip>
+
+    {/* <Button
+      size="small"
+      onClick={() => {
+        setSelectedProduct(row.original);
+        setVariantsOpen(true);
+      }}
+      sx={{ color: "#8E2945" }}
+    >
+      Variants
+    </Button> */}
+
+  </Box>
 ),
         initialState: {
             density: "comfortable",
@@ -293,6 +424,18 @@ renderRowActions: ({ row }) => (
         )
     });
 
+    if (showAddProduct) {
+    return (
+        <AddProduct
+            productId={selectedProductId}
+            onClose={() => {
+                setShowAddProduct(false);
+                setSelectedProductId(null);
+            }}
+            onSaved={() => fetchProducts(true)}
+        />
+    );
+}
     return (
         <div className="pm-page">
 
@@ -310,11 +453,11 @@ renderRowActions: ({ row }) => (
                     </p>
                 </div>
 
-               <button
+<button
     className="pm-add-button"
     onClick={() => {
         setSelectedProductId(null);
-        setFormOpen(true);
+        setShowAddProduct(true);
     }}
 >
     + Add Product
@@ -428,15 +571,187 @@ renderRowActions: ({ row }) => (
 
             </div>
 
-<ProductFormModal
-    open={formOpen}
+{showAddProduct && (
+  <AddProduct
     productId={selectedProductId}
     onClose={() => {
-        setFormOpen(false);
-        setSelectedProductId(null);
+      setShowAddProduct(false);
+      setSelectedProductId(null);
     }}
     onSaved={() => fetchProducts(true)}
-/>
+  />
+)}
+
+    <ProductVariants
+      open={variantsOpen}
+      onClose={() => {
+        setVariantsOpen(false);
+        setSelectedProduct(null);
+      }}
+      productId={selectedProduct?.id}
+      productTitle={selectedProduct?.product_title}
+    />
+
+<Dialog
+  open={Boolean(viewingProduct)}
+  onClose={() => setViewingProduct(null)}
+  fullWidth
+  maxWidth="md"
+  className="product-details-dialog"
+  PaperProps={{
+    className: "product-details-paper"
+  }}
+>
+  {viewingProduct && (
+    <>
+      {/* HEADER */}
+      <DialogTitle className="product-details-header">
+        <Box>
+          <Typography className="product-details-overline">
+            JABITA'S CHOICE / CATALOGUE
+          </Typography>
+          <Typography className="product-details-heading">
+            Product Details
+          </Typography>
+        </Box>
+
+        <IconButton
+          onClick={() => setViewingProduct(null)}
+          className="product-details-close-icon"
+        >
+          <Close />
+        </IconButton>
+      </DialogTitle>
+
+      {/* CONTENT */}
+      <DialogContent className="product-details-content">
+
+        <Box className="product-details-main">
+
+          {/* PRODUCT IMAGE */}
+          <Box className="product-details-image-wrapper">
+            {viewingProduct.primary_image ? (
+              <img
+                src={getImageUrl(viewingProduct.primary_image)}
+                alt={viewingProduct.product_title}
+                className="product-details-image"
+              />
+            ) : (
+              <Typography>No image available</Typography>
+            )}
+          </Box>
+
+          {/* PRODUCT INFORMATION */}
+          <Box className="product-details-info">
+
+            <Typography className="product-details-title">
+              {viewingProduct.product_title}
+            </Typography>
+
+            <Typography className="product-details-code">
+              Product Code: {viewingProduct.product_code}
+            </Typography>
+
+            <Box className="product-details-category">
+              <span>Category</span>
+              <strong>
+                {viewingProduct.category_name || "Unassigned"}
+              </strong>
+            </Box>
+
+            {/* PRICING */}
+            <Box className="product-details-pricing">
+
+              <Box className="product-price-item">
+                <span>MRP</span>
+                <strong>{formatPrice(viewingProduct.mrp)}</strong>
+              </Box>
+
+              <Box className="product-price-item">
+                <span>Discount</span>
+                <strong>
+                  {viewingProduct.discount_percentage}%
+                </strong>
+              </Box>
+
+              <Box className="product-price-item product-sale-price">
+                <span>Sale Price</span>
+                <strong>
+                  {formatPrice(viewingProduct.sale_price)}
+                </strong>
+              </Box>
+
+            </Box>
+
+            {/* COUNTS */}
+            <Box className="product-details-stats">
+              <Box>
+                <strong>{viewingProduct.total_variants ?? 0}</strong>
+                <span>Variants</span>
+              </Box>
+
+              <Box>
+                <strong>{viewingProduct.total_images ?? 0}</strong>
+                <span>Images</span>
+              </Box>
+            </Box>
+
+            {/* STATUS */}
+            <Box className="product-details-status">
+              <span>Status</span>
+              <span
+                className={`product-status-badge ${viewingProduct.status}`}
+              >
+                {viewingProduct.status}
+              </span>
+            </Box>
+
+          </Box>
+        </Box>
+
+        {/* DESCRIPTION */}
+        <Box className="product-details-description">
+          <Typography className="product-description-heading">
+            Description
+          </Typography>
+
+          <Typography className="product-description-text">
+            {viewingProduct.description || "No description available."}
+          </Typography>
+        </Box>
+
+      </DialogContent>
+
+      {/* FOOTER */}
+      <DialogActions className="product-details-footer">
+
+        <Button
+          onClick={() => setViewingProduct(null)}
+          className="product-details-close-btn"
+        >
+          Close
+        </Button>
+
+        <Button
+          variant="contained"
+          className="product-details-edit-btn"
+          startIcon={<Edit />}
+          onClick={() => {
+            const id = viewingProduct.id;
+
+            setViewingProduct(null);
+            setSelectedProductId(id);
+            setShowAddProduct(true);
+          }}
+        >
+          Edit Product
+        </Button>
+
+      </DialogActions>
+    </>
+  )}
+</Dialog>
+
         </div>
     );
 };
