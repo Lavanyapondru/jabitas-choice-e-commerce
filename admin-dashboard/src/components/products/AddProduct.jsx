@@ -550,7 +550,12 @@ return (
   type="number"
   value={form.mrp}
   onChange={(e) => updateField("mrp", e.target.value)}
-  inputProps={{ min: 0, step: "0.01" }}
+slotProps={{
+    htmlInput: {
+        min: 0,
+        step: 0.01
+    }
+}}
   fullWidth
 />
 
@@ -559,7 +564,12 @@ return (
   type="number"
   value={form.sale_price}
   onChange={(e) => updateField("sale_price", e.target.value)}
-  inputProps={{ min: 0, step: "0.01" }}
+ slotProps={{
+    htmlInput: {
+        min: 0,
+        step: 0.01
+    }
+}}
   fullWidth
 />
 
@@ -567,7 +577,11 @@ return (
   label="Discount (%)"
   type="number"
   value={form.discount_percentage}
-  InputProps={{ readOnly: true }}
+slotProps={{
+    input: {
+        readOnly: true
+    }
+}}
   fullWidth
 />
           </div>

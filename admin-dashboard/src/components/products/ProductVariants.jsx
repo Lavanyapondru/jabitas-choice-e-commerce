@@ -454,7 +454,12 @@ const variantsContent = (
     onChange={(e) =>
       handleChange("variant_mrp", e.target.value)
     }
-    inputProps={{ min: 0.01, step: 0.01 }}
+   slotProps={{
+    htmlInput: {
+        min: 0,
+        step: 0.01
+    }
+}}
   />
 </Grid>
 
@@ -467,7 +472,12 @@ const variantsContent = (
     onChange={(e) =>
       handleChange("variant_sale_price", e.target.value)
     }
-    inputProps={{ min: 0.01, step: 0.01 }}
+    slotProps={{
+    htmlInput: {
+        min: 0,
+        step: 0.01
+    }
+}}
   />
 </Grid>
 
@@ -488,7 +498,12 @@ const variantsContent = (
               onChange={(e) =>
                 handleChange("stock_quantity", e.target.value)
               }
-              inputProps={{ min: 0, step: 1 }}
+             slotProps={{
+    htmlInput: {
+        min: 0,
+        step: 0.01
+    }
+}}
             />
           </Grid>
 

@@ -36,8 +36,8 @@ textarea {
 .brand-logo {
     width: 55px;
     height: 55px;
-    background: #172554;
-    color: white;
+    background: linear-gradient(135deg, #641B32, #8E2945);
+    color: #FFF9EF;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -49,7 +49,7 @@ textarea {
 
 .login-brand h2 {
     font-size: 23px;
-    color: #172554;
+    color: #641B32;
 }
 
 .login-brand p,
@@ -150,4 +150,26 @@ textarea {
     .login-card {
         padding: 28px 22px;
     }
+}
+html,
+body,
+#root {
+    min-height: 100%;
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.MuiTypography-root,
+.MuiButton-root,
+.MuiInputBase-root,
+.MuiFormLabel-root {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }

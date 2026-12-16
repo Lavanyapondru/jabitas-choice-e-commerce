@@ -14,14 +14,10 @@ import {
     Typography
 } from "@mui/material";
 
-import {
-    createProduct,
-    getProductById,
-    updateProduct
-} from "../../../services/productService";
 
+import { getProductById } from "../../../services/productService";
 import { getAllCategories } from "../../../services/categoryService";
-
+import ProductMainImages from "./ProductMainImages";
 import CategorySelector from "./CategorySelector";
 
 const initialForm = {
@@ -51,7 +47,9 @@ const ProductInformation = ({
     productId = null,
     productData = {},
     setProductData,
-    onSaved
+    onSaved,
+    mainImages = [],
+    setMainImages
 }) => {
     const [form, setForm] = useState({
         ...initialForm,
@@ -229,7 +227,7 @@ const ProductInformation = ({
         }
 
         if (!form.product_title.trim()) {
-            setError("Product title is required.");
+            setError("Product name is required.");
             return;
         }
 
@@ -285,48 +283,27 @@ const ProductInformation = ({
 
             status: form.status
         };
+try {
+    setSaving(true);
 
-        try {
-            setSaving(true);
+    const savedData = {
+        ...form,
+        ...payload
+    };
 
-            let currentProductId = productId;
+    setProductData?.(savedData);
+onSaved?.(productId ?? null, savedData);
+} catch (err) {
+    console.error("Save Product Information Error:", err);
 
-            if (productId) {
-                await updateProduct(productId, payload);
-            } else {
-                const response = await createProduct(payload);
-
-                currentProductId =
-                    response.data?.data?.id ||
-                    response.data?.id;
-
-                if (!currentProductId) {
-                    throw new Error(
-                        "Product saved, but the product ID was not returned."
-                    );
-                }
-            }
-
-            const savedData = {
-                ...form,
-                ...payload
-            };
-
-            setProductData?.(savedData);
-
-            onSaved?.(currentProductId, savedData);
-
-        } catch (err) {
-            console.error("Save Product Information Error:", err);
-
-            setError(
-                err.response?.data?.message ||
-                err.message ||
-                "Unable to save product information."
-            );
-        } finally {
-            setSaving(false);
-        }
+    setError(
+        err.response?.data?.message ||
+        err.message ||
+        "Unable to continue."
+    );
+} finally {
+    setSaving(false);
+}
     };
 
     if (loading) {
@@ -370,49 +347,44 @@ const ProductInformation = ({
                         </div>
                     </div>
 
-                    <Grid container spacing={2.5}>
+                   <div className="jc-product-fields">
 
-                        <Grid item xs={12} md={6}>
-                            <TextField
-                                fullWidth
-                                required
-                                label="Product Title"
-                                placeholder="Example: Soft Handloom Pattu Saree"
-                                value={form.product_title}
-                                onChange={(e) =>
-                                    updateField("product_title", e.target.value)
-                                }
-                            />
-                        </Grid>
+    <TextField
+        fullWidth
+        required
+        label="Product Title"
+        placeholder="Example: Soft Handloom Pattu Saree"
+        value={form.product_title}
+        onChange={(e) =>
+            updateField("product_title", e.target.value)
+        }
+    />
 
-                        <Grid item xs={12} md={6}>
-                            <TextField
-                                fullWidth
-                                required
-                                label="Product Code / Parent SKU"
-                                placeholder="Example: JC-PATTU-001"
-                                value={form.product_code}
-                                onChange={(e) =>
-                                    updateField("product_code", e.target.value)
-                                }
-                            />
-                        </Grid>
+    <TextField
+        fullWidth
+        required
+        label="Product Code / Parent SKU"
+        placeholder="Example: JC-PATTU-001"
+        value={form.product_code}
+        onChange={(e) =>
+            updateField("product_code", e.target.value)
+        }
+    />
 
-                        <Grid item xs={12}>
-                            <TextField
-                                fullWidth
-                                multiline
-                                minRows={4}
-                                label="Product Description"
-                                placeholder="Describe the product..."
-                                value={form.description}
-                                onChange={(e) =>
-                                    updateField("description", e.target.value)
-                                }
-                            />
-                        </Grid>
+    <TextField
+        fullWidth
+        multiline
+        minRows={1}
+        label="Product Description"
+        placeholder="Describe the product..."
+        value={form.description}
+        onChange={(e) =>
+            updateField("description", e.target.value)
+        }
+        className="jc-description-field"
+    />
 
-                    </Grid>
+</div>
                 </Box>
 
                 <Box className="jc-form-section">
@@ -428,103 +400,88 @@ const ProductInformation = ({
                         </div>
                     </div>
 
-                    <Grid container spacing={1}>
+<Grid container spacing={1} className="jc-product-label-grid">
+    <Grid size={{ xs: 12, sm: 6 }}>
+        <FormControlLabel
+            control={
+                <Checkbox
+                    checked={form.is_bestseller}
+                    onChange={(e) =>
+                        updateField("is_bestseller", e.target.checked)
+                    }
+                    sx={{
+                        color: "#641B32",
+                        "&.Mui-checked": { color: "#641B32" }
+                    }}
+                />
+            }
+            label="Bestseller"
+        />
+    </Grid>
 
-                        <Grid item xs={12} sm={6}>
-                            <FormControlLabel
-                                control={
-                                    <Checkbox
-                                        checked={form.is_bestseller}
-                                        onChange={(e) =>
-                                            updateField(
-                                                "is_bestseller",
-                                                e.target.checked
-                                            )
-                                        }
-                                        sx={{
-                                            color: "#641B32",
-                                            "&.Mui-checked": {
-                                                color: "#641B32"
-                                            }
-                                        }}
-                                    />
-                                }
-                                label="Bestseller"
-                            />
-                        </Grid>
+    <Grid size={{ xs: 12, sm: 6 }}>
+        <FormControlLabel
+            control={
+                <Checkbox
+                    checked={form.is_featured}
+                    onChange={(e) =>
+                        updateField("is_featured", e.target.checked)
+                    }
+                    sx={{
+                        color: "#641B32",
+                        "&.Mui-checked": { color: "#641B32" }
+                    }}
+                />
+            }
+            label="Featured Product"
+        />
+    </Grid>
 
-                        <Grid item xs={12} sm={6}>
-                            <FormControlLabel
-                                control={
-                                    <Checkbox
-                                        checked={form.is_featured}
-                                        onChange={(e) =>
-                                            updateField(
-                                                "is_featured",
-                                                e.target.checked
-                                            )
-                                        }
-                                        sx={{
-                                            color: "#641B32",
-                                            "&.Mui-checked": {
-                                                color: "#641B32"
-                                            }
-                                        }}
-                                    />
-                                }
-                                label="Featured Product"
-                            />
-                        </Grid>
+    <Grid size={{ xs: 12, sm: 6 }}>
+        <FormControlLabel
+            control={
+                <Checkbox
+                    checked={form.is_new_arrival}
+                    onChange={(e) =>
+                        updateField("is_new_arrival", e.target.checked)
+                    }
+                    sx={{
+                        color: "#641B32",
+                        "&.Mui-checked": { color: "#641B32" }
+                    }}
+                />
+            }
+            label="New Arrival"
+        />
+    </Grid>
 
-                        <Grid item xs={12} sm={6}>
-                            <FormControlLabel
-                                control={
-                                    <Checkbox
-                                        checked={form.is_new_arrival}
-                                        onChange={(e) =>
-                                            updateField(
-                                                "is_new_arrival",
-                                                e.target.checked
-                                            )
-                                        }
-                                        sx={{
-                                            color: "#641B32",
-                                            "&.Mui-checked": {
-                                                color: "#641B32"
-                                            }
-                                        }}
-                                    />
-                                }
-                                label="New Arrival"
-                            />
-                        </Grid>
-
-                        <Grid item xs={12} sm={6}>
-                            <FormControlLabel
-                                control={
-                                    <Checkbox
-                                        checked={form.is_buy_one_get_one}
-                                        onChange={(e) =>
-                                            updateField(
-                                                "is_buy_one_get_one",
-                                                e.target.checked
-                                            )
-                                        }
-                                        sx={{
-                                            color: "#641B32",
-                                            "&.Mui-checked": {
-                                                color: "#641B32"
-                                            }
-                                        }}
-                                    />
-                                }
-                                label="Buy One Get One"
-                            />
-                        </Grid>
-
-                    </Grid>
+    <Grid size={{ xs: 12, sm: 6 }}>
+        <FormControlLabel
+            control={
+                <Checkbox
+                    checked={form.is_buy_one_get_one}
+                    onChange={(e) =>
+                        updateField("is_buy_one_get_one", e.target.checked)
+                    }
+                    sx={{
+                        color: "#641B32",
+                        "&.Mui-checked": { color: "#641B32" }
+                    }}
+                />
+            }
+            label="Buy One Get One"
+        />
+    </Grid>
+</Grid>
                 </Box>
 
+
+{/* Main Product Images */}
+
+<ProductMainImages
+    images={mainImages}
+    onChange={setMainImages}
+/>
                 <Box className="jc-form-section">
 
                     <div className="jc-form-section-heading">
@@ -572,69 +529,68 @@ const ProductInformation = ({
                             </p>
                         </div>
                     </div>
+<Grid container spacing={2} className="jc-pricing-grid">
+    <Grid size={{ xs: 12, sm: 6 }}>
+        <TextField
+            fullWidth
+            type="number"
+            label="Temporary Product MRP (₹)"
+            value={form.mrp}
+            onChange={(e) => updateField("mrp", e.target.value)}
+            slotProps={{
+                htmlInput: {
+                    min: 0,
+                    step: 0.01
+                }
+            }}
+        />
+    </Grid>
 
-                    <Grid container spacing={2.5}>
+    <Grid size={{ xs: 12, sm: 6 }}>
+        <TextField
+            fullWidth
+            type="number"
+            label="Temporary Product Sale Price (₹)"
+            value={form.sale_price}
+            onChange={(e) => updateField("sale_price", e.target.value)}
+            slotProps={{
+                htmlInput: {
+                    min: 0,
+                    step: 0.01
+                }
+            }}
+        />
+    </Grid>
 
-                        <Grid item xs={12} sm={6}>
-                            <TextField
-                                fullWidth
-                                type="number"
-                                label="Temporary Product MRP (₹)"
-                                value={form.mrp}
-                                onChange={(e) =>
-                                    updateField("mrp", e.target.value)
-                                }
-                                inputProps={{ min: 0.01, step: 0.01 }}
-                            />
-                        </Grid>
-
-                        <Grid item xs={12} sm={6}>
-                            <TextField
-                                fullWidth
-                                type="number"
-                                label="Temporary Product Sale Price (₹)"
-                                value={form.sale_price}
-                                onChange={(e) =>
-                                    updateField("sale_price", e.target.value)
-                                }
-                                inputProps={{ min: 0.01, step: 0.01 }}
-                            />
-                        </Grid>
-
-                        <Grid item xs={12}>
-                            <Typography color="text.secondary" variant="body2">
-                                Calculated discount: {form.discount_percentage
-                                    ? `${form.discount_percentage}%`
-                                    : "—"}
-                            </Typography>
-                        </Grid>
-
-                    </Grid>
+    <Grid size={{ xs: 12 }}>
+        <Typography color="text.secondary" variant="body2">
+            Calculated discount:{" "}
+            {form.discount_percentage
+                ? `${form.discount_percentage}%`
+                : "—"}
+        </Typography>
+    </Grid>
+</Grid>
                 </Box>
 
                 <Box className="jc-product-form-actions">
 
-                    <Button
-                        type="submit"
-                        variant="contained"
-                        disabled={saving}
-                        sx={{
-                            backgroundColor: "#641B32",
-                            borderRadius: "8px",
-                            px: 4,
-                            py: 1.3,
-                            fontWeight: 700,
-                            "&:hover": {
-                                backgroundColor: "#8E2945"
-                            }
-                        }}
-                    >
-                        {saving
-                            ? "Saving..."
-                            : productId
-                                ? "Update & Continue"
-                                : "Save & Continue"}
-                    </Button>
+                <Button
+    type="submit"
+    variant="contained"
+    sx={{
+        backgroundColor: "#641B32",
+        borderRadius: "8px",
+        px: 4,
+        py: 1.3,
+        fontWeight: 700,
+        "&:hover": {
+            backgroundColor: "#8E2945"
+        }
+    }}
+>
+    Save Details & Continue
+</Button>
 
                 </Box>
 

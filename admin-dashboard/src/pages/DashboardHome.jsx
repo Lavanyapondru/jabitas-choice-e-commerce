@@ -7,39 +7,66 @@ import {
     ArrowUpRight,
     Sparkles
 } from "lucide-react";
-
+import { useEffect, useState } from "react";
+import { getDashboardStats } from "../services/dashboardService";
 import { useNavigate } from "react-router-dom";
 import "./DashboardHome.css";
 
 const DashboardHome = () => {
     const navigate = useNavigate();
+   const [statsData, setStatsData] = useState({
+    totalCategories: 0,
+    totalProducts: 0,
+    totalOrders: 0,
+    totalCustomers: 0
+});
 
-    const stats = [
-        {
-            title: "Total Categories",
-            value: "03",
-            icon: Layers3,
-            path: "/admin-dashboard/categories"
-        },
-        {
-            title: "Total Products",
-            value: "00",
-            icon: Package,
-            path: "/admin-dashboard/products"
-        },
-        {
-            title: "Total Orders",
-            value: "00",
-            icon: ShoppingCart,
-            path: "/admin-dashboard/orders"
-        },
-        {
-            title: "Total Customers",
-            value: "00",
-            icon: Users,
-            path: "/admin-dashboard/customers"
+const [statsLoading, setStatsLoading] = useState(true);
+
+useEffect(() => {
+    const fetchStats = async () => {
+        try {
+            const response = await getDashboardStats();
+
+            if (response.success) {
+                setStatsData(response.data);
+            }
+        } catch (error) {
+            console.error("Dashboard Stats Error:", error);
+        } finally {
+            setStatsLoading(false);
         }
-    ];
+    };
+
+    fetchStats();
+}, []); 
+
+const stats = [
+    {
+        title: "Total Categories",
+        value: statsLoading ? "..." : statsData.totalCategories,
+        icon: Layers3,
+        path: "/admin-dashboard/categories"
+    },
+    {
+        title: "Total Products",
+        value: statsLoading ? "..." : statsData.totalProducts,
+        icon: Package,
+        path: "/admin-dashboard/products"
+    },
+    {
+        title: "Total Orders",
+        value: "Coming Soon",
+        icon: ShoppingCart,
+        path: "/admin-dashboard/orders"
+    },
+    {
+        title: "Total Customers",
+        value: statsLoading ? "..." : statsData.totalCustomers,
+        icon: Users,
+        path: "/admin-dashboard/customers"
+    }
+];
 
     return (
         <div className="jc-dashboard-home">

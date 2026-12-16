@@ -59,6 +59,7 @@ export const AuthProvider = ({ children }) => {
             "/auth/admin/login",
             { email, password }
         );
+        console.log(response)
 
         const { token, user } = response.data;
 

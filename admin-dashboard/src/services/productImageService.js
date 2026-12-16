@@ -9,32 +9,23 @@ export const getVariantImages = async (productId, variantId) => {
 };
 
 export const uploadVariantImages = async (
-  productId,
-  variantId,
-  files
+    productId,
+    variantId,
+    files
 ) => {
-  const formData = new FormData();
+    const formData = new FormData();
 
-  files.forEach((file) => {
-    formData.append("images", file, file.name);
-  });
+    files.forEach((file) => {
+        formData.append("images", file, file.name);
+    });
 
-  console.log("FormData entries:", [...formData.entries()]);
+    const response = await api.post(
+        `/products/${productId}/variants/${variantId}/images`,
+        formData
+    );
 
-  const response = await api.post(
-    `/products/${productId}/variants/${variantId}/images`,
-    formData,
-    {
-      headers: {
-        "Content-Type": "multipart/form-data",
-      },
-      transformRequest: [(data) => data],
-    }
-  );
-
-  return response.data;
+    return response.data;
 };
-
 export const deleteVariantImage = async (imageId) => {
   const response = await api.delete(`/products/images/${imageId}`);
   return response.data;
@@ -45,6 +36,31 @@ export const setPrimaryVariantImage = async (imageId) => {
   return response.data;
 };
 
+// Upload main product images
+export const uploadProductImages = async (productId, files) => {
+  const formData = new FormData();
+
+  files.forEach((file) => {
+    formData.append("images", file, file.name);
+  });
+
+  const response = await api.post(
+    `/products/${productId}/images`,
+    formData
+  );
+
+  return response.data;
+};
+
+
+// Get main product images
+export const getProductImages = async (productId) => {
+    const response = await api.get(
+        `/products/${productId}/images`
+    );
+
+    return response.data;
+};
 export const reorderVariantImages = async (
   productId,
   variantId,
