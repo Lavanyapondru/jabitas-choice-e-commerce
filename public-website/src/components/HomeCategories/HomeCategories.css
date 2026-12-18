@@ -1,0 +1,644 @@
+/* ==========================================
+   JABITA'S CHOICE - HOME CATEGORIES
+   Premium Maroon | Burgundy | Plum | Gold
+   Responsive Layout + Gradient Background
+========================================== */
+
+.jc-home-categories {
+    position: relative;
+    padding: 90px 0;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 10% 15%,
+            rgba(212, 175, 87, 0.12),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 90% 85%,
+            rgba(142, 41, 69, 0.12),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #FFF9EF 0%,
+            #F8F4ED 45%,
+            #F2E7DC 100%
+        );
+}
+
+/* ==========================================
+   CONTAINER
+========================================== */
+
+.jc-categories-container {
+    width: min(1320px, 92%);
+    margin: 0 auto;
+}
+
+/* ==========================================
+   SECTION HEADING
+========================================== */
+
+.jc-categories-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.jc-categories-subtitle {
+    display: block;
+    color: #8E2945;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.jc-categories-heading h2 {
+    color: #54172D;
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 4vw, 47px);
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 15px 0;
+}
+
+.jc-categories-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.jc-categories-divider span:not(.jc-categories-diamond) {
+    width: 45px;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #D4AF57
+    );
+}
+
+.jc-categories-diamond {
+    color: #D4AF57;
+    font-size: 11px;
+}
+
+.jc-categories-heading p {
+    color: #95847D;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* ==========================================
+   CATEGORY GRID
+   Desktop: 3 cards first row
+            2 centered cards second row
+========================================== */
+
+.jc-categories-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* First three cards */
+
+.jc-categories-grid .jc-category-card:nth-child(1),
+.jc-categories-grid .jc-category-card:nth-child(2),
+.jc-categories-grid .jc-category-card:nth-child(3) {
+    grid-column: span 2;
+}
+
+/* Center the last two cards */
+
+.jc-categories-grid .jc-category-card:nth-child(4) {
+    grid-column: 2 / span 2;
+}
+
+.jc-categories-grid .jc-category-card:nth-child(5) {
+    grid-column: 4 / span 2;
+}
+
+/* ==========================================
+   PREMIUM CATEGORY CARD
+========================================== */
+
+.jc-category-card {
+    position: relative;
+    isolation: isolate;
+
+    min-height: 310px;
+    padding: 28px 26px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    overflow: hidden;
+    border-radius: 17px;
+    border: 1px solid rgba(212, 175, 87, 0.4);
+
+    color: #FFF9EF;
+    text-decoration: none;
+
+    background: linear-gradient(
+        135deg,
+        #451022 0%,
+        #641B32 30%,
+        #76203F 60%,
+        #8E2945 80%,
+        #4B1833 100%
+    );
+
+    background-size: 250% 250%;
+
+    box-shadow:
+        0 8px 24px rgba(69, 16, 34, 0.1),
+        inset 0 1px 0 rgba(255, 249, 239, 0.08);
+
+    animation: jc-category-gradient-flow 12s ease infinite;
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+}
+
+/* Subtle unified gradient variations */
+
+.jc-category-card:nth-child(2) {
+    background-image: linear-gradient(
+        145deg,
+        #53152E 0%,
+        #74213F 35%,
+        #8E2945 65%,
+        #48162F 100%
+    );
+}
+
+.jc-category-card:nth-child(3) {
+    background-image: linear-gradient(
+        135deg,
+        #401027 0%,
+        #681B3B 35%,
+        #822746 65%,
+        #4B1630 100%
+    );
+}
+
+.jc-category-card:nth-child(4) {
+    background-image: linear-gradient(
+        145deg,
+        #50152D 0%,
+        #70203E 35%,
+        #8E2945 65%,
+        #4A1732 100%
+    );
+}
+
+.jc-category-card:nth-child(5) {
+    background-image: linear-gradient(
+        135deg,
+        #461329 0%,
+        #71203E 35%,
+        #8B2945 65%,
+        #4B1531 100%
+    );
+}
+
+/* ==========================================
+   GRADIENT ANIMATION
+========================================== */
+
+@keyframes jc-category-gradient-flow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ==========================================
+   CARD HOVER
+========================================== */
+
+.jc-category-card:hover {
+    transform: translateY(-9px);
+
+    border-color: rgba(244, 215, 124, 0.9);
+
+    box-shadow:
+        0 20px 42px rgba(69, 16, 34, 0.2),
+        0 0 22px rgba(212, 175, 87, 0.14);
+}
+
+.jc-category-card:focus-visible {
+    outline: 3px solid #D4AF57;
+    outline-offset: 4px;
+}
+
+/* ==========================================
+   TOP SECTION
+========================================== */
+
+.jc-category-top {
+    position: relative;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.jc-category-number {
+    color: rgba(255, 249, 239, 0.45);
+
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: 700;
+
+    transition:
+        color 0.4s ease,
+        transform 0.4s ease;
+}
+
+.jc-category-card:hover .jc-category-number {
+    color: rgba(244, 215, 124, 0.8);
+    transform: translateX(5px);
+}
+
+/* ==========================================
+   CATEGORY SYMBOL
+========================================== */
+
+.jc-category-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 43px;
+    height: 43px;
+
+    color: #F4D77C;
+    font-size: 24px;
+
+    border: 1px solid rgba(244, 215, 124, 0.45);
+    border-radius: 50%;
+
+    background: rgba(244, 215, 124, 0.06);
+
+    transition:
+        transform 0.5s ease,
+        background 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.jc-category-card:hover .jc-category-symbol {
+    transform: rotate(45deg) scale(1.08);
+
+    background: rgba(244, 215, 124, 0.13);
+
+    box-shadow:
+        0 0 18px rgba(244, 215, 124, 0.18);
+}
+
+/* ==========================================
+   CARD CONTENT
+========================================== */
+
+.jc-category-content {
+    position: relative;
+    z-index: 3;
+}
+
+.jc-category-label {
+    display: block;
+
+    color: #F4D77C;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    line-height: 1.5;
+
+    margin-bottom: 12px;
+}
+
+.jc-category-card h3 {
+    color: #FFF9EF;
+
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.35;
+
+    margin: 0 0 13px;
+
+    transition: color 0.3s ease;
+}
+
+.jc-category-card:hover h3 {
+    color: #F4D77C;
+}
+
+.jc-category-card p {
+    color: rgba(255, 249, 239, 0.8);
+
+    font-size: 13px;
+    line-height: 1.75;
+
+    margin: 0 0 24px;
+    max-width: 300px;
+}
+
+/* ==========================================
+   EXPLORE COLLECTION LINK
+========================================== */
+
+.jc-category-explore {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    max-width: 220px;
+
+    color: #F4D77C;
+
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+
+    padding-bottom: 9px;
+
+    border-bottom: 1px solid rgba(244, 215, 124, 0.45);
+
+    transition:
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.jc-category-explore:hover {
+    color: #FFF9EF;
+    border-color: #FFF9EF;
+}
+
+.jc-category-arrow {
+    display: inline-block;
+
+    font-size: 19px;
+
+    transition:
+        transform 0.35s ease,
+        color 0.3s ease;
+}
+
+.jc-category-card:hover .jc-category-arrow {
+    transform: translateX(8px);
+    color: #FFF9EF;
+}
+
+/* ==========================================
+   DECORATIVE GOLD ORBIT
+========================================== */
+
+.jc-category-orbit {
+    position: absolute;
+    z-index: 1;
+
+    width: 230px;
+    height: 230px;
+
+    right: -110px;
+    top: 60px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(244, 215, 124, 0.17);
+
+    transition:
+        transform 0.7s ease,
+        border-color 0.5s ease;
+}
+
+.jc-category-orbit::before {
+    content: "";
+
+    position: absolute;
+    inset: 22px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(244, 215, 124, 0.13);
+}
+
+.jc-category-orbit::after {
+    content: "";
+
+    position: absolute;
+    inset: 45px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(244, 215, 124, 0.1);
+}
+
+.jc-category-card:hover .jc-category-orbit {
+    transform: scale(1.35) rotate(30deg);
+
+    border-color: rgba(244, 215, 124, 0.4);
+}
+
+/* ==========================================
+   SOFT GOLD LIGHT EFFECT
+========================================== */
+
+.jc-category-glow {
+    position: absolute;
+    z-index: 0;
+
+    width: 150px;
+    height: 150px;
+
+    left: -100px;
+    bottom: -100px;
+
+    border-radius: 50%;
+
+    background: rgba(212, 175, 87, 0.2);
+    filter: blur(45px);
+
+    opacity: 0.6;
+
+    transition:
+        transform 0.6s ease,
+        opacity 0.6s ease;
+}
+
+.jc-category-card:hover .jc-category-glow {
+    transform: translate(100px, -100px) scale(1.4);
+    opacity: 1;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1100px) {
+    .jc-categories-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .jc-categories-grid .jc-category-card {
+        grid-column: auto;
+    }
+
+    .jc-category-card {
+        min-height: 285px;
+    }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 576px) {
+    .jc-home-categories {
+        padding: 55px 0;
+    }
+
+    .jc-categories-container {
+        width: 90%;
+    }
+
+    .jc-categories-heading {
+        margin-bottom: 32px;
+    }
+
+    .jc-categories-heading h2 {
+        font-size: 30px;
+    }
+
+    .jc-categories-heading p {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .jc-categories-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .jc-categories-grid .jc-category-card {
+        grid-column: auto;
+    }
+
+    .jc-category-card {
+        min-height: 260px;
+        padding: 18px 15px;
+        border-radius: 13px;
+    }
+
+    .jc-category-number {
+        font-size: 25px;
+    }
+
+    .jc-category-symbol {
+        width: 34px;
+        height: 34px;
+        font-size: 19px;
+    }
+
+    .jc-category-label {
+        font-size: 8px;
+        letter-spacing: 1px;
+        line-height: 1.5;
+    }
+
+    .jc-category-card h3 {
+        font-size: 18px;
+        line-height: 1.35;
+    }
+
+    .jc-category-card p {
+        font-size: 11px;
+        line-height: 1.6;
+        margin-bottom: 18px;
+    }
+
+    .jc-category-explore {
+        font-size: 10px;
+    }
+
+    .jc-category-arrow {
+        font-size: 16px;
+    }
+
+    .jc-category-orbit {
+        width: 150px;
+        height: 150px;
+        right: -80px;
+    }
+}
+
+/* ==========================================
+   EXTRA SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+    .jc-categories-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .jc-category-card {
+        min-height: 235px;
+        padding: 22px;
+    }
+
+    .jc-category-card h3 {
+        font-size: 23px;
+    }
+
+    .jc-category-card p {
+        font-size: 12px;
+    }
+
+    .jc-category-label {
+        font-size: 9px;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .jc-category-card {
+        animation: none;
+        transition: none;
+    }
+
+    .jc-category-card:hover {
+        transform: none;
+    }
+
+    .jc-category-orbit,
+    .jc-category-glow,
+    .jc-category-symbol,
+    .jc-category-number,
+    .jc-category-arrow {
+        transition: none;
+    }
+}

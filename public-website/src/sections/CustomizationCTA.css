@@ -1,0 +1,586 @@
+
+/* ==========================================
+   JABITA'S CHOICE
+   PREMIUM CUSTOMIZATION CTA
+========================================== */
+
+.jc-customization-cta {
+    position: relative;
+    padding: 85px 0;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 10% 15%,
+            rgba(212, 175, 87, 0.12),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #FFF9EF,
+            #F8F4ED,
+            #F2E7DC
+        );
+}
+
+/* ==========================================
+   CONTAINER
+========================================== */
+
+.jc-customization-cta-container {
+    position: relative;
+    isolation: isolate;
+
+    width: min(1320px, 92%);
+    min-height: 390px;
+
+    margin: 0 auto;
+    padding: 60px 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    overflow: hidden;
+    border-radius: 20px;
+
+    background: linear-gradient( 125deg, #451022 0%, #dd88a3 35%, #863150 65%, #cf2957 100% );
+
+    background-size: 200% 200%;
+    animation: jc-customization-gradient 12s ease infinite;
+
+    box-shadow:
+        0 20px 50px rgba(69, 16, 34, 0.15),
+        inset 0 1px 0 rgba(255, 249, 239, 0.12);
+}
+
+/* ==========================================
+   GRADIENT ANIMATION
+========================================== */
+
+@keyframes jc-customization-gradient {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ==========================================
+   CONTENT
+========================================== */
+
+.jc-customization-cta-content {
+    position: relative;
+    z-index: 3;
+
+    max-width: 650px;
+}
+
+.jc-customization-cta-label {
+    display: inline-block;
+
+    color: #F4D77C;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+
+    margin-bottom: 15px;
+}
+
+.jc-customization-cta-content h2 {
+    color: #FFF9EF;
+
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700;
+    line-height: 1.3;
+
+    margin: 0 0 15px;
+}
+
+.jc-customization-cta-content h2 span {
+    color: #F4D77C;
+}
+
+/* ==========================================
+   DIVIDER
+========================================== */
+
+.jc-customization-cta-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #D4AF57;
+    font-size: 10px;
+
+    margin-bottom: 22px;
+}
+
+.jc-customization-cta-divider span:not(:nth-child(2)) {
+    width: 40px;
+    height: 1px;
+    background: #D4AF57;
+}
+
+/* ==========================================
+   DESCRIPTION
+========================================== */
+
+.jc-customization-cta-content p {
+    color: white;
+
+    font-size: 14px;
+    line-height: 1.9;
+
+    max-width: 550px;
+
+    margin-bottom: 28px;
+}
+
+/* ==========================================
+   WHATSAPP BUTTON
+========================================== */
+
+.jc-customization-whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 15px 25px;
+
+    color: #451022;
+
+    background: linear-gradient(
+        135deg,
+        #12f76a,
+        #1aac5c,
+        #09aa2c
+    );
+
+    background-size: 200% 200%;
+
+    border: 1px solid #0add2e;
+    border-radius: 5px;
+
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+
+    box-shadow: 0 8px 20px rgba(131, 224, 170, 0.12);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+.jc-customization-whatsapp-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #451022;
+
+    transition: transform 0.3s ease;
+}
+
+.jc-customization-btn-arrow {
+    color: #451022;
+    font-size: 20px;
+
+    transition: transform 0.3s ease;
+}
+
+.jc-customization-whatsapp-btn:hover {
+    color: #050505;
+
+    background: linear-gradient(
+        135deg,
+        #acd8a6,
+        #8ae786,
+        #a0e9a0
+    );
+
+    border-color: #D4AF57;
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+}
+
+.jc-customization-whatsapp-btn:hover
+.jc-customization-whatsapp-icon,
+.jc-customization-whatsapp-btn:hover
+.jc-customization-btn-arrow {
+    color: #030303;
+}
+
+.jc-customization-whatsapp-btn:hover
+.jc-customization-whatsapp-icon {
+    transform: scale(1.12);
+}
+
+.jc-customization-whatsapp-btn:hover
+.jc-customization-btn-arrow {
+    transform: translateX(5px);
+}
+
+/* ==========================================
+   NOTE
+========================================== */
+
+.jc-customization-cta-note {
+    display: block;
+
+    color: rgba(244, 215, 124, 0.75);
+
+    font-size: 11px;
+    letter-spacing: 0.5px;
+
+    margin-top: 18px;
+}
+
+/* ==========================================
+   DECORATIVE DESIGN
+========================================== */
+
+.jc-customization-cta-decoration {
+    position: absolute;
+
+    width: 390px;
+    height: 390px;
+
+    right: 50px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    pointer-events: none;
+}
+
+/* Decorative rings */
+
+.jc-customization-ring {
+    position: absolute;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(244, 215, 124, 0.22);
+
+    transition:
+        transform 0.8s ease,
+        border-color 0.8s ease;
+}
+
+.ring-one {
+    width: 220px;
+    height: 220px;
+}
+
+.ring-two {
+    width: 290px;
+    height: 290px;
+
+    border-color: rgba(244, 215, 124, 0.15);
+}
+
+.ring-three {
+    width: 360px;
+    height: 360px;
+
+    border-color: rgba(244, 215, 124, 0.09);
+}
+
+/* Center logo-style decoration */
+
+.jc-customization-decoration-center {
+    position: relative;
+    z-index: 2;
+
+    width: 150px;
+    height: 150px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(244, 215, 124, 0.45);
+
+    background: radial-gradient(
+        circle,
+        rgba(212, 175, 87, 0.15),
+        rgba(69, 16, 34, 0.15)
+    );
+
+    box-shadow:
+        0 0 40px rgba(212, 175, 87, 0.08),
+        inset 0 0 30px rgba(212, 175, 87, 0.05);
+
+    animation: jc-customization-center-float 5s ease-in-out infinite;
+}
+
+.jc-customization-decoration-center span {
+    color: #F4D77C;
+
+    font-family: Georgia, serif;
+    font-size: 75px;
+    font-style: italic;
+    font-weight: 700;
+}
+
+.jc-customization-decoration-center small {
+    color: #F4D77C;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* ==========================================
+   FLOAT ANIMATION
+========================================== */
+
+@keyframes jc-customization-center-float {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1100px) {
+    .jc-customization-cta-container {
+        padding: 50px 40px;
+    }
+
+    .jc-customization-cta-decoration {
+        right: -70px;
+
+        transform: translateY(-50%) scale(0.8);
+
+        opacity: 0.7;
+    }
+
+    .jc-customization-cta-content {
+        max-width: 580px;
+    }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+    .jc-customization-cta {
+        padding: 55px 0;
+    }
+
+    .jc-customization-cta-container {
+        width: 92%;
+        min-height: auto;
+
+        padding: 45px 25px;
+
+        border-radius: 15px;
+    }
+
+    .jc-customization-cta-content {
+        max-width: 100%;
+    }
+
+    .jc-customization-cta-content h2 {
+        font-size: 32px;
+    }
+
+    .jc-customization-cta-content p {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .jc-customization-cta-decoration {
+        right: -160px;
+        top: auto;
+        bottom: -130px;
+
+        transform: scale(0.65);
+
+        opacity: 0.18;
+    }
+
+    .jc-customization-whatsapp-btn {
+        padding: 13px 20px;
+        font-size: 12px;
+    }
+
+    .jc-customization-cta-note {
+        font-size: 10px;
+    }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 400px) {
+    .jc-customization-cta-container {
+        padding: 35px 20px;
+    }
+
+    .jc-customization-cta-content h2 {
+        font-size: 27px;
+    }
+
+    .jc-customization-cta-label {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .jc-customization-whatsapp-btn {
+        gap: 8px;
+        padding: 12px 15px;
+        font-size: 11px;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .jc-customization-cta-container,
+    .jc-customization-decoration-center {
+        animation: none;
+    }
+
+    .jc-customization-whatsapp-btn,
+    .jc-customization-whatsapp-icon,
+    .jc-customization-btn-arrow {
+        transition: none;
+    }
+}
+.jc-customization-decoration-center {
+    position: relative;
+    z-index: 2;
+
+    width: 150px;
+    height: 150px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    border-radius: 50%;
+    border: 1px solid rgba(244, 215, 124, 0.45);
+
+    background: radial-gradient(
+        circle,
+        rgba(212, 175, 87, 0.15),
+        rgba(69, 16, 34, 0.15)
+    );
+
+    box-shadow:
+        0 0 40px rgba(212, 175, 87, 0.08),
+        inset 0 0 30px rgba(212, 175, 87, 0.05);
+
+    animation: jc-customization-center-float 5s ease-in-out infinite;
+}
+
+.jc-customization-cta-logo {
+    width: 85px;
+    height: 85px;
+
+    object-fit: contain;
+    display: block;
+
+    filter: drop-shadow(0 0 8px rgba(212, 175, 87, 0.2));
+
+    transition: transform 0.4s ease;
+}
+
+.jc-customization-decoration-center:hover
+.jc-customization-cta-logo {
+    transform: scale(1.08);
+}
+
+.jc-customization-decoration-center small {
+    color: #F4D77C;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 768px) {
+    .jc-customization-cta {
+        padding: 45px 5%;
+    }
+
+    .jc-customization-cta-container {
+        grid-template-columns: 1fr;
+        padding: 35px 25px;
+        gap: 35px;
+        text-align: center;
+    }
+
+    .jc-customization-cta-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .jc-customization-cta-decoration {
+        transform: scale(0.85);
+    }
+
+    .jc-customization-cta-divider {
+        justify-content: center;
+    }
+
+    .jc-customization-whatsapp-btn {
+        max-width: 100%;
+        padding: 15px 20px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .jc-customization-cta-container {
+        padding: 30px 18px;
+    }
+
+    .jc-customization-cta-content h2 {
+        font-size: 30px;
+    }
+
+    .jc-customization-cta-content p {
+        font-size: 13px;
+    }
+}

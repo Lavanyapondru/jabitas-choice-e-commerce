@@ -13,7 +13,7 @@ const ProductVariantCard = ({ variant }) => {
     const [activeIndex, setActiveIndex] = useState(0);
 
     const activeImage = images[activeIndex];
-    console.log(activeImage)
+    console.log("variants" +JSON.stringify(variant));
 
     return (
         <Box className="jc-product-variant-card">
@@ -63,7 +63,7 @@ const ProductVariantCard = ({ variant }) => {
                         />
 
                         <Typography className="jc-variant-name">
-                            {variant.color_name || variant.product_name}
+                            { variant.product_name}
                         </Typography>
                     </Box>
 

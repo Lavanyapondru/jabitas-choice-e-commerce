@@ -142,6 +142,8 @@ const ProductView = ({
                     "variants"
                 );
 
+                console.log(variantList);
+
                 const variantResults = await Promise.all(
                     variantList.map(async (variant) => {
                         const imageResponse = await getVariantImages(
