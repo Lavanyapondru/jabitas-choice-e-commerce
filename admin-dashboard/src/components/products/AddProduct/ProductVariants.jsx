@@ -237,19 +237,20 @@ const ProductVariants = ({
                         Back
                     </Button>
 
-                    <Button
-                        variant="contained"
-                        disabled={variants.length === 0}
-                        onClick={onNext}
-                        sx={{
-                            backgroundColor: "#641B32",
-                            "&:hover": {
-                                backgroundColor: "#8E2945"
-                            }
-                        }}
-                    >
-                        Next: Review
-                    </Button>
+                   
+<Button
+    variant="contained"
+    onClick={onNext}
+    sx={{
+        backgroundColor: "#641B32",
+        "&:hover": {
+            backgroundColor: "#8E2945"
+        }
+    }}
+>
+    Next: Review
+</Button>
+
                 </Box>
 
             </Box>

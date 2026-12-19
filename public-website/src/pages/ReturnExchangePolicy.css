@@ -1,0 +1,388 @@
+
+/* ======================================
+   JABITA'S CHOICE - RETURN POLICY
+====================================== */
+
+.jc-policy-page {
+    background: #FFF9EF;
+    padding: 40px 7% 55px;
+    color: #45202B;
+}
+
+/* HERO */
+
+.jc-policy-hero {
+    max-width: 1100px;
+    margin: 0 auto 30px;
+    text-align: center;
+    animation: jcPolicyFade .7s ease both;
+}
+
+.jc-policy-eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: #B89545;
+    margin-bottom: 12px;
+}
+
+.jc-policy-hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 600;
+    color: #641B32;
+    margin: 0 0 12px;
+}
+
+.jc-policy-hero h1 span {
+    color: #B89545;
+}
+
+.jc-policy-hero > p {
+    max-width: 600px;
+    margin: auto;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #75636A;
+}
+
+.jc-policy-date {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    color: #8E7541;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+/* NOTICE */
+
+.jc-policy-notice {
+    max-width: 1100px;
+    margin: 0 auto 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    background: #F3EADF;
+    border: 1px solid #D4AF5745;
+    border-left: 4px solid #D4AF57;
+    border-radius: 6px;
+    padding: 18px 22px;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.jc-policy-notice:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px #641B3210;
+}
+
+.jc-policy-notice-icon {
+    color: #B89545;
+    font-size: 24px;
+}
+
+.jc-policy-notice h3 {
+    font-size: 17px;
+    color: #641B32;
+    margin: 0 0 6px;
+}
+
+.jc-policy-notice p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #65545B;
+    margin: 0;
+}
+
+/* POLICY GRID */
+
+.jc-policy-grid {
+    max-width: 1300px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.jc-policy-card {
+    background: #FFFFFF;
+    border: 1px solid #E4D7C8;
+    border-radius: 8px;
+    padding: 23px 25px;
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease;
+    animation: jcPolicyFade .65s ease both;
+}
+
+.jc-policy-card:hover {
+    transform: translateY(-5px);
+    border-color: #D4AF57;
+    box-shadow: 0 12px 28px #641B3210;
+}
+
+.jc-policy-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.jc-policy-number {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: #D4AF57;
+    opacity: .85;
+}
+
+.jc-policy-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #FFF9EF;
+    border: 1px solid #E5D5B5;
+    border-radius: 7px;
+    color: #B89545;
+    transition: background .3s ease, color .3s ease;
+}
+
+.jc-policy-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.jc-policy-card:hover .jc-policy-icon {
+    background: #641B32;
+    color: #F4D77C;
+}
+
+.jc-policy-card h2 {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    color: #641B32;
+    margin: 0 0 12px;
+}
+
+.jc-policy-card-content {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #65545B;
+}
+
+.jc-policy-card-content p {
+    margin: 0 0 10px;
+}
+
+.jc-policy-card-content strong {
+    color: #641B32;
+}
+
+.jc-policy-card-content ul,
+.jc-policy-card-content ol {
+    padding-left: 20px;
+    margin: 8px 0 0;
+}
+
+.jc-policy-card-content li {
+    margin-bottom: 8px;
+    padding-left: 3px;
+}
+
+.jc-policy-card-content li::marker {
+    color: #B89545;
+}
+
+/* CONTACT CTA */
+
+.jc-policy-contact {
+    max-width: 1300px;
+    margin: 30px auto 20px;
+    padding: 25px 30px;
+    background: #641B32;
+    color: #FFF9EF;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    animation: jcPolicyFade .7s ease both;
+}
+
+.jc-policy-contact .jc-policy-eyebrow {
+    color: #F4D77C;
+    margin-bottom: 8px;
+}
+
+.jc-policy-contact h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    margin: 0 0 8px;
+    color: #FFF9EF;
+}
+
+.jc-policy-contact h2 span {
+    color: #F4D77C;
+    font-style: italic;
+}
+
+.jc-policy-contact p {
+    font-size: 14px;
+    color: #EAD9DF;
+    margin: 0;
+    line-height: 1.7;
+}
+
+.jc-policy-contact-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.jc-policy-contact-actions a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #FFF9EF;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color .25s ease, transform .25s ease;
+}
+
+.jc-policy-contact-actions a svg {
+    color: #F4D77C;
+}
+
+.jc-policy-contact-actions a:hover {
+    color: #F4D77C;
+    transform: translateX(5px);
+}
+
+/* BOTTOM LINKS */
+
+.jc-policy-bottom-links {
+    max-width: 1300px;
+    margin: 20px auto 0;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.jc-policy-bottom-links a {
+    color: #641B32;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid #D4AF57;
+    padding-bottom: 4px;
+    transition: color .25s ease;
+}
+
+.jc-policy-bottom-links a:hover {
+    color: #B89545;
+}
+
+/* ANIMATION */
+
+@keyframes jcPolicyFade {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .jc-policy-page {
+        padding: 35px 5% 45px;
+    }
+
+    .jc-policy-grid {
+        gap: 15px;
+    }
+
+    .jc-policy-card {
+        padding: 20px;
+    }
+
+    .jc-policy-contact {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .jc-policy-contact-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 15px 22px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .jc-policy-page {
+        padding: 28px 18px 35px;
+    }
+
+    .jc-policy-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .jc-policy-card {
+        padding: 20px;
+    }
+
+    .jc-policy-card h2 {
+        font-size: 20px;
+    }
+
+    .jc-policy-card-content {
+        font-size: 14px;
+    }
+
+    .jc-policy-notice {
+        padding: 16px;
+    }
+
+    .jc-policy-contact {
+        padding: 22px;
+    }
+
+    .jc-policy-contact h2 {
+        font-size: 25px;
+    }
+
+    .jc-policy-contact-actions {
+        flex-direction: column;
+    }
+
+    .jc-policy-bottom-links {
+        gap: 15px;
+    }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .jc-policy-page *,
+    .jc-policy-page *::before,
+    .jc-policy-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

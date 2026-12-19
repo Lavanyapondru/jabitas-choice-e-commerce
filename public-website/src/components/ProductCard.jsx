@@ -5,6 +5,8 @@ import { useNavigate, Link } from "react-router-dom";import {
     getPublicProductVariants,
     getPublicVariantImages,
 } from "../services/productService";
+import { useCart } from "../context/CartContext";
+import { toast } from "react-toastify";
 
 
 import "./ProductCard.css";
@@ -27,8 +29,11 @@ function ProductCard({ product, onQuickView, onAddToCart }) {
     const [selectedImage, setSelectedImage] = useState("");
 
     const [variantsLoading, setVariantsLoading] = useState(false);
+    
     const [imagesLoading, setImagesLoading] = useState(false);
+
 const navigate = useNavigate();
+const { addToCart } = useCart();
 const handleProductClick = () => {
     navigate(`/products/${product.id}`);
 };
@@ -164,11 +169,8 @@ const [isWishlisted, setIsWishlisted] = useState(() => {
         product?.discount_percentage ??
         0
     );
-
- const currentStock = Number(
-    selectedVariant?.stock_quantity ??
-    product?.stock_quantity ??
-    0
+const currentStock = Number(
+    selectedVariant?.stock_quantity ?? 0
 );
     const currentSku =
         selectedVariant?.variant_sku || product?.product_code || "";
@@ -182,7 +184,7 @@ const [isWishlisted, setIsWishlisted] = useState(() => {
             ? getProductImageUrl(product.primary_image)
             : "");
 
-    const isOutOfStock = currentStock <= 0;
+const isOutOfStock = false;
 
     const handleSelectVariant = (variant) => {
         setSelectedVariant(variant);
@@ -196,15 +198,33 @@ const [isWishlisted, setIsWishlisted] = useState(() => {
         }
     };
 
-    const handleAddToCart = () => {
-        // Preserve your existing card callback behavior.
-        // The parent can handle the quick view / cart flow.
-        if (onAddToCart) {
-            onAddToCart(product, selectedVariant);
-        } else if (onQuickView) {
-            onQuickView(product, selectedVariant);
-        }
+ const handleAddToCart = (e) => {
+    e.stopPropagation();
+
+
+
+    const cartItem = {
+        productId: product.id,
+        variantId: selectedVariant?.id || null,
+        productName: currentTitle,
+        variantName: selectedVariant?.color_name || "Original",
+        sku: selectedVariant?.variant_sku || product.product_code,
+        image: mainImage,
+        quantity: 1,
+        mrp: currentMrp,
+        salePrice: currentSalePrice,
+        discount: currentDiscount,
+        stock: currentStock,
+        totalPrice: currentSalePrice
     };
+
+    addToCart(cartItem);
+
+    toast.success("Product added to cart successfully!", {
+    position: "top-right",
+    autoClose: 2500,
+});
+};
 
     return (
         <article className="jc-product-card">
@@ -465,13 +485,37 @@ const [isWishlisted, setIsWishlisted] = useState(() => {
     {/* BUTTONS */}
     <div className="jc-product-card-actions">
 
-        <button
-            type="button"
-            className="jc-product-buy-btn"
-            onClick={handleProductClick}
-        >
-            Buy Now
-        </button>
+<button
+    type="button"
+    className="jc-product-buy-btn"
+    onClick={(e) => {
+        e.stopPropagation();
+
+        if (isOutOfStock) {
+            alert("This product is out of stock.");
+            return;
+        }
+
+        addToCart({
+            productId: product.id,
+            variantId: selectedVariant?.id || null,
+            productName: currentTitle,
+            variantName: selectedVariant?.color_name || "Original",
+            sku: selectedVariant?.variant_sku || product.product_code,
+            image: mainImage,
+            quantity: 1,
+            mrp: currentMrp,
+            salePrice: currentSalePrice,
+            discount: currentDiscount,
+            stock: currentStock,
+            totalPrice: currentSalePrice
+        });
+
+        navigate("/cart");
+    }}
+>
+    Buy Now
+</button>
 <button
     type="button"
     className="jc-product-cart-btn"

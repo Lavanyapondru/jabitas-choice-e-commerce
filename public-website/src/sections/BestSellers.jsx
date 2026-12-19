@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import {
     getBestSellerProducts,
     getProductImageUrl
@@ -21,6 +22,8 @@ const [products, setProducts] = useState([]);
     const [error, setError] = useState("");
     const [selectedProduct, setSelectedProduct] = useState(null);
     const [quantity, setQuantity] = useState(1);
+
+const navigate = useNavigate();
 
 useEffect(() => {
     const fetchBestSellers = async () => {
@@ -116,13 +119,14 @@ useEffect(() => {
                             Discover the pieces our customers love the most.
                         </p>
                     </div>
-
 <div className="jc-bs-grid">
     {products.slice(0, 4).map((product) => (
         <ProductCard
             key={product.id}
             product={product}
-            onQuickView={openQuickView}
+            onQuickView={(product) =>
+                navigate(`/products/${product.id}`)
+            }
             onAddToCart={handleAddToCart}
         />
     ))}

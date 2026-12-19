@@ -9,8 +9,7 @@ import Footer from "../components/layout/Footer";
 function Home() {
   return (
     <>
-      <TopBar />
-      <Navbar />
+   
       <main>
         <HeroSlider />
         <BestSellers />
@@ -23,7 +22,7 @@ function Home() {
 
 <CustomizationCTA />
 
-            <Footer />
+      
 
       
       </main>

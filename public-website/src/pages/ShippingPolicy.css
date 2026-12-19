@@ -1,0 +1,501 @@
+
+/* ======================================
+   JABITA'S CHOICE SHIPPING POLICY
+====================================== */
+
+.jc-shipping-page {
+    background: #FFF9EF;
+    padding: 38px 7% 50px;
+    color: #45202B;
+}
+
+/* HERO */
+
+.jc-shipping-hero {
+    max-width: 1100px;
+    margin: 0 auto 28px;
+    text-align: center;
+    animation: jcShippingFade .7s ease both;
+}
+
+.jc-shipping-eyebrow {
+    display: inline-block;
+    color: #B89545;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.3px;
+    margin-bottom: 12px;
+}
+
+.jc-shipping-hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 600;
+    color: #641B32;
+    margin: 0 0 12px;
+}
+
+.jc-shipping-hero h1 span {
+    color: #B89545;
+}
+
+.jc-shipping-hero > p {
+    max-width: 650px;
+    margin: auto;
+    color: #75636A;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.jc-shipping-date {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    color: #8E7541;
+    font-size: 13px;
+    margin-top: 14px;
+}
+
+/* DELIVERY OVERVIEW */
+
+.jc-shipping-overview {
+    max-width: 1300px;
+    margin: 0 auto 25px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.jc-shipping-overview-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: #FFFFFF;
+    border: 1px solid #E4D7C8;
+    border-radius: 8px;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.jc-shipping-overview-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #641B3210;
+    border-color: #D4AF57;
+}
+
+.jc-shipping-overview-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFF9EF;
+    border: 1px solid #E5D5B5;
+    border-radius: 7px;
+    color: #B89545;
+    transition: all .3s ease;
+}
+
+.jc-shipping-overview-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.jc-shipping-overview-card:hover .jc-shipping-overview-icon {
+    background: #641B32;
+    color: #F4D77C;
+}
+
+.jc-shipping-overview-card span {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #B89545;
+}
+
+.jc-shipping-overview-card h3 {
+    font-size: 18px;
+    color: #641B32;
+    margin: 6px 0;
+}
+
+.jc-shipping-overview-card p {
+    font-size: 12px;
+    color: #75636A;
+    margin: 0;
+}
+
+/* POLICY GRID */
+
+.jc-shipping-grid {
+    max-width: 1300px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.jc-shipping-card {
+    padding: 22px 25px;
+    background: #FFFFFF;
+    border: 1px solid #E4D7C8;
+    border-radius: 8px;
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease;
+    animation: jcShippingFade .6s ease both;
+}
+
+.jc-shipping-card:hover {
+    transform: translateY(-5px);
+    border-color: #D4AF57;
+    box-shadow: 0 12px 28px #641B3210;
+}
+
+.jc-shipping-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.jc-shipping-number {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: #D4AF57;
+}
+
+.jc-shipping-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFF9EF;
+    border: 1px solid #E5D5B5;
+    border-radius: 7px;
+    color: #B89545;
+    transition: all .3s ease;
+}
+
+.jc-shipping-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.jc-shipping-card:hover .jc-shipping-icon {
+    background: #641B32;
+    color: #F4D77C;
+}
+
+.jc-shipping-card h2 {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    color: #641B32;
+    margin: 0 0 12px;
+}
+
+.jc-shipping-card-content {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #65545B;
+}
+
+.jc-shipping-card-content p {
+    margin: 0 0 12px;
+}
+
+.jc-shipping-card-content p:last-child {
+    margin-bottom: 0;
+}
+
+.jc-shipping-card-content strong {
+    color: #641B32;
+}
+
+.jc-shipping-card-content ul {
+    padding-left: 20px;
+    margin: 8px 0 0;
+}
+
+.jc-shipping-card-content li {
+    margin-bottom: 8px;
+    padding-left: 3px;
+}
+
+.jc-shipping-card-content li::marker {
+    color: #B89545;
+}
+
+/* DELIVERY TIME */
+
+.jc-shipping-time {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 11px 13px;
+    background: #FFF9EF;
+    border: 1px solid #E5D5B5;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.jc-shipping-time span {
+    font-size: 13px;
+    color: #65545B;
+}
+
+.jc-shipping-time strong {
+    color: #641B32;
+    font-size: 14px;
+}
+
+.jc-shipping-highlight {
+    padding: 13px;
+    background: #F3EADF;
+    border-left: 3px solid #D4AF57;
+    border-radius: 5px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* COURIER LINKS */
+
+.jc-shipping-couriers {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.jc-shipping-couriers a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 14px;
+    background: #FFF9EF;
+    border: 1px solid #E5D5B5;
+    border-radius: 5px;
+    color: #641B32;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all .3s ease;
+}
+
+.jc-shipping-couriers a svg {
+    color: #B89545;
+}
+
+.jc-shipping-couriers a:hover {
+    background: #641B32;
+    color: #FFF9EF;
+    transform: translateY(-3px);
+}
+
+/* POLICY LINKS */
+
+.jc-shipping-policy-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.jc-shipping-policy-links a {
+    color: #641B32;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid #D4AF57;
+    padding-bottom: 4px;
+    transition: color .3s ease;
+}
+
+.jc-shipping-policy-links a:hover {
+    color: #B89545;
+}
+
+/* CONTACT */
+
+.jc-shipping-contact {
+    max-width: 1300px;
+    margin: 28px auto 20px;
+    padding: 25px 30px;
+    background: #641B32;
+    color: #FFF9EF;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    animation: jcShippingFade .7s ease both;
+}
+
+.jc-shipping-contact .jc-shipping-eyebrow {
+    color: #F4D77C;
+    margin-bottom: 8px;
+}
+
+.jc-shipping-contact h2 {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    margin: 0 0 8px;
+    color: #FFF9EF;
+}
+
+.jc-shipping-contact h2 span {
+    color: #F4D77C;
+    font-style: italic;
+}
+
+.jc-shipping-contact p {
+    font-size: 14px;
+    color: #EAD9DF;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.jc-shipping-contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.jc-shipping-contact-links a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #FFF9EF;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all .3s ease;
+}
+
+.jc-shipping-contact-links a svg {
+    color: #F4D77C;
+}
+
+.jc-shipping-contact-links a:hover {
+    color: #F4D77C;
+    transform: translateX(5px);
+}
+
+/* BOTTOM LINKS */
+
+.jc-shipping-bottom-links {
+    max-width: 1300px;
+    margin: 20px auto 0;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.jc-shipping-bottom-links a {
+    color: #641B32;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid #D4AF57;
+    padding-bottom: 4px;
+    transition: color .3s ease;
+}
+
+.jc-shipping-bottom-links a:hover {
+    color: #B89545;
+}
+
+/* ANIMATION */
+
+@keyframes jcShippingFade {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+    .jc-shipping-page {
+        padding: 35px 5% 45px;
+    }
+
+    .jc-shipping-overview {
+        grid-template-columns: 1fr;
+    }
+
+    .jc-shipping-contact {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .jc-shipping-page {
+        padding: 28px 18px 35px;
+    }
+
+    .jc-shipping-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .jc-shipping-card {
+        padding: 20px;
+    }
+
+    .jc-shipping-card h2 {
+        font-size: 20px;
+    }
+
+    .jc-shipping-card-content {
+        font-size: 14px;
+    }
+
+    .jc-shipping-time {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .jc-shipping-contact {
+        padding: 22px;
+    }
+
+    .jc-shipping-contact h2 {
+        font-size: 24px;
+    }
+
+    .jc-shipping-contact-links {
+        gap: 12px;
+    }
+
+    .jc-shipping-bottom-links {
+        gap: 15px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .jc-shipping-page *,
+    .jc-shipping-page *::before,
+    .jc-shipping-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

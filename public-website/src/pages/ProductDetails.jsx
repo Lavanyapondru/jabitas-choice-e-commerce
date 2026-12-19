@@ -1,7 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
-
+import { Link, useParams, useNavigate } from "react-router-dom";
 import {
     getAllPublicProducts,
     getProductImageUrl,
@@ -21,8 +20,9 @@ const formatPrice = (price) =>
     });
 
 function ProductDetails() {
-    const { productId } = useParams();
-    const { addToCart } = useCart();
+const { productId } = useParams();
+const navigate = useNavigate();
+const { addToCart } = useCart();
 
     const [product, setProduct] = useState(null);
     const [variants, setVariants] = useState([]);
@@ -65,7 +65,6 @@ const defaultProductImageUrl = defaultProductImage
                 setError("");
 
                 const products = await getAllPublicProducts();
-                console.log(product);
                 const foundProduct = products.find(
                     (item) => String(item.id) === String(productId)
                 );
@@ -107,7 +106,7 @@ const defaultProductImageUrl = defaultProductImage
             }
         };
 
-        console.log(fetchProduct);
+     
 
         fetchProduct();
 
@@ -192,13 +191,7 @@ const defaultProductImageUrl = defaultProductImage
 
     const handleSelectVariant = async (variant) => {
 
-         console.log("Selected Variant:", variant);
-
-    setSelectedVariant(variant);
-    setQuantity(1);
-    setVariantImages([]);
-    setVariantLoading(true);
-
+        
 
         setSelectedVariant(variant);
         setQuantity(1);
@@ -291,68 +284,54 @@ const activeGallery = selectedVariant
         galleryType: "original",
     }));
 
-    // ==========================================
-    // ADD TO CART
-    // ==========================================
 
-    const handleAddToCart = () => {
-        if (!selectedVariant) {
-            alert("Please select a product color.");
-            return;
-        }
 
-        if (stock <= 0) {
-            alert("This variant is out of stock.");
-            return;
-        }
+// ==========================================
+// ADD TO CART
+// ==========================================
 
-        if (quantity > stock) {
-            alert(`Only ${stock} items are available.`);
-            return;
-        }
+const handleAddToCart = () => {
+    addToCart({
+        productId: product.id,
+        variantId: selectedVariant?.id || null,
+        productName: product.product_title,
+        variantName: selectedVariant?.color_name || "Default",
+        sku: selectedVariant?.variant_sku || product.product_code,
+        image: selectedImage || defaultProductImageUrl,
+        quantity,
+        mrp,
+        salePrice,
+        discount,
+        stock: selectedVariant?.stock_quantity ?? product.stock_quantity ?? 0,
+        totalPrice
+    });
 
-        addToCart({
-            productId: product.id,
-            variantId: selectedVariant.id,
-            productName: product.product_title,
-            variantName: selectedVariant.color_name,
-            sku: selectedVariant.variant_sku,
-            image: selectedImage,
-            quantity,
-            mrp,
-            salePrice,
-            discount,
-            stock,
-            totalPrice
-        });
+    navigate("/cart");
+};
 
-        alert("Product added to cart successfully!");
-    };
+// ==========================================
+// LOADING / ERROR / PRODUCT NOT FOUND
+// ==========================================
 
-    // ==========================================
-    // LOADING / ERROR
-    // ==========================================
+if (loading) {
+    return (
+        <div className="jc-details-message">
+            Loading product details...
+        </div>
+    );
+}
 
-    if (loading) {
-        return (
-            <div className="jc-details-message">
-                Loading product details...
-            </div>
-        );
-    }
+if (error || !product) {
+    return (
+        <div className="jc-details-message">
+            <h2>{error || "Product not found."}</h2>
 
-    if (error || !product) {
-        return (
-            <div className="jc-details-message">
-                {error || "Product not found."}
-
-                <Link to="/products">
-                    Back to Products
-                </Link>
-            </div>
-        );
-    }
-
+            <Link to="/products" className="jc-details-back">
+                Back to Products
+            </Link>
+        </div>
+    );
+}
     // ==========================================
     // MAIN UI
     // ==========================================
@@ -361,9 +340,13 @@ const activeGallery = selectedVariant
         <section className="jc-product-details-page">
             <div className="jc-product-details-container">
 
-                <Link to="/products" className="jc-details-back">
-                    ← Back to Products
-                </Link>
+<button
+    type="button"
+    className="jc-details-back"
+    onClick={() => navigate(-1)}
+>
+    ← Back to Products
+</button>
 
                 <div className="jc-product-details-layout">
 
@@ -424,7 +407,7 @@ onClick={async () => {
 
             <img
                 src={selectedImage || defaultProductImageUrl}
-                alt={product.product_title}
+                alt={product?.product_title || "Product image"}
             />
 
         </div>
@@ -441,8 +424,7 @@ onClick={async () => {
                             {product.category_name}
                         </span>
 <h1>
-    {selectedVariant?.product_name || product.product_title}
-</h1>
+ {selectedVariant?.product_name || product?.product_title || ""}</h1>
 
                         <div className="jc-details-price">
 
@@ -593,16 +575,12 @@ onClick={async () => {
             </button>
 
             <span>{quantity}</span>
-
-            <button
-                type="button"
-                disabled={!selectedVariant || stock <= 0 || quantity >= stock}
-                onClick={() =>
-                    setQuantity((q) => Math.min(stock, q + 1))
-                }
-            >
-                +
-            </button>
+<button
+    type="button"
+    onClick={() => setQuantity((q) => q + 1)}
+>
+    +
+</button>
         </div>
     </div>
 
@@ -617,7 +595,6 @@ onClick={async () => {
 <button
     type="button"
     className="jc-details-add-cart"
-    disabled={!selectedVariant || stock <= 0}
     onClick={handleAddToCart}
 >
     <i className="bi bi-bag-plus"></i>

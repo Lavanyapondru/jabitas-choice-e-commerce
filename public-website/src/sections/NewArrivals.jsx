@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { getNewArrivalProducts } from "../services/productService";
 import ProductCard from "../components/ProductCard";
@@ -8,6 +9,8 @@ const NewArrivals = () => {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+
+    const navigate = useNavigate();
 
     useEffect(() => {
         const fetchNewArrivals = async () => {
@@ -81,15 +84,19 @@ const NewArrivals = () => {
                     </p>
                 </div>
 
-                {/* New Arrival Product Cards */}
-                <div className="jc-new-arrivals-grid">
-                    {products.map((product) => (
-                        <ProductCard
-                            key={product.id}
-                            product={product}
-                        />
-                    ))}
-                </div>
+              
+{/* New Arrival Product Cards */}
+<div className="jc-new-arrivals-grid">
+    {products.map((product) => (
+        <ProductCard
+            key={product.id}
+            product={product}
+            onQuickView={(product) =>
+                navigate(`/products/${product.id}`)
+            }
+        />
+    ))}
+</div>
 
                 {/* View All Products */}
                 <div className="jc-new-arrivals-footer">

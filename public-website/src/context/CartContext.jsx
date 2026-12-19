@@ -1,3 +1,4 @@
+
 import {
     createContext,
     useContext,
@@ -27,7 +28,7 @@ export const CartProvider = ({ children }) => {
         );
     }, [cartItems]);
 
-    // Add product variant to cart
+    // Add product variant to cart - Stock restriction removed
     const addToCart = (item) => {
         setCartItems((currentItems) => {
             const existingItem = currentItems.find(
@@ -39,11 +40,6 @@ export const CartProvider = ({ children }) => {
             if (existingItem) {
                 const updatedQuantity =
                     existingItem.quantity + item.quantity;
-
-                if (updatedQuantity > item.stock) {
-                    alert(`Only ${item.stock} items are available.`);
-                    return currentItems;
-                }
 
                 return currentItems.map((cartItem) =>
                     cartItem.productId === item.productId &&
@@ -58,16 +54,11 @@ export const CartProvider = ({ children }) => {
                 );
             }
 
-            if (item.quantity > item.stock) {
-                alert(`Only ${item.stock} items are available.`);
-                return currentItems;
-            }
-
             return [...currentItems, item];
         });
     };
 
-    // Update cart quantity
+    // Update cart quantity - No stock limit
     const updateQuantity = (productId, variantId, quantity) => {
         setCartItems((currentItems) =>
             currentItems.map((item) =>

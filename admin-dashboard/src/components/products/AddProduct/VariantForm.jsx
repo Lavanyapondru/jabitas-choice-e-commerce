@@ -20,7 +20,7 @@ const initialForm = {
     variant_sku: "",
     variant_mrp: "",
     variant_sale_price: "",
-    variant_discount_percentage: 0,
+variant_discount_percentage: "",
     stock_quantity: "",
     status: "active"
 };
@@ -30,25 +30,85 @@ const VariantForm = ({ onSave, onCancel }) => {
     const [images, setImages] = useState([]);
     const [error, setError] = useState("");
 
-    const updateField = (field, value) => {
-        setForm((previous) => {
-            const updated = { ...previous, [field]: value };
 
-            if (field === "variant_mrp" || field === "variant_sale_price") {
-                const mrp = Number(updated.variant_mrp);
-                const sale = Number(updated.variant_sale_price);
+const [pricingInput, setPricingInput] = useState("sale");
 
-                updated.variant_discount_percentage =
-                    mrp > 0 && sale > 0 && sale <= mrp
-                        ? Number((((mrp - sale) / mrp) * 100).toFixed(2))
-                        : 0;
+const updateField = (field, value) => {
+    setForm((previous) => {
+        const updated = {
+            ...previous,
+            [field]: value,
+        };
+
+        const mrp = Number(updated.variant_mrp);
+
+        // MRP + Sale Price → Discount
+        if (field === "variant_sale_price") {
+            setPricingInput("sale");
+
+            const sale = Number(value);
+
+            updated.variant_discount_percentage =
+                updated.variant_mrp !== "" &&
+                mrp > 0 &&
+                value !== "" &&
+                sale >= 0 &&
+                sale <= mrp
+                    ? Number((((mrp - sale) / mrp) * 100).toFixed(2))
+                    : "";
+        }
+
+        // MRP + Discount → Sale Price
+        if (field === "variant_discount_percentage") {
+            setPricingInput("discount");
+
+            const discount = Number(value);
+
+            updated.variant_sale_price =
+                updated.variant_mrp !== "" &&
+                mrp > 0 &&
+                value !== "" &&
+                discount >= 0 &&
+                discount <= 100
+                    ? Number((mrp * (1 - discount / 100)).toFixed(2))
+                    : "";
+        }
+
+        // Recalculate when MRP changes, based on the last edited pricing field.
+        if (field === "variant_mrp") {
+            if (value !== "" && mrp > 0) {
+                if (pricingInput === "discount") {
+                    const discount = Number(updated.variant_discount_percentage);
+
+                    if (
+                        updated.variant_discount_percentage !== "" &&
+                        discount >= 0 &&
+                        discount <= 100
+                    ) {
+                        updated.variant_sale_price = Number(
+                            (mrp * (1 - discount / 100)).toFixed(2)
+                        );
+                    }
+                } else if (updated.variant_sale_price !== "") {
+                    const sale = Number(updated.variant_sale_price);
+
+                    updated.variant_discount_percentage =
+                        sale >= 0 && sale <= mrp
+                            ? Number((((mrp - sale) / mrp) * 100).toFixed(2))
+                            : "";
+                }
+            } else {
+                updated.variant_sale_price = "";
+                updated.variant_discount_percentage = "";
             }
+        }
 
-            return updated;
-        });
+        return updated;
+    });
 
-        setError("");
-    };
+    setError("");
+};
+
 
     const handleSubmit = () => {
         const mrp = Number(form.variant_mrp);
@@ -245,56 +305,68 @@ slotProps={{
                     />
                 </Grid>
 
-                <Grid size={{ xs: 12, md: 6 }}>
-                    <TextField
-                        fullWidth
-                        required
-                        type="number"
-                        label="MRP (₹)"
-                        value={form.variant_mrp}
-                        onChange={(e) =>
-                            updateField("variant_mrp", e.target.value)
-                        }
-                        slotProps={{
-    htmlInput: {
-        min: 0,
-        step: "0.01"
-    }
-}}
-                    />
-                </Grid>
 
-                <Grid size={{ xs: 12, md: 6 }}>
-                    <TextField
-                        fullWidth
-                        required
-                        type="number"
-                        label="Sale Price (₹)"
-                        value={form.variant_sale_price}
-                        onChange={(e) =>
-                            updateField("variant_sale_price", e.target.value)
-                        }
-                       slotProps={{
-    htmlInput: {
-        min: 0,
-        step: "0.01"
-    }
-}}
-                    />
-                </Grid>
+<Box
+    sx={{
+        display: "grid",
+        gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+        gap: 2,
+        width: "100%",
+        mt: 2,
+    }}
+>
+    <TextField
+        fullWidth
+        required
+        type="number"
+        label="MRP (₹)"
+        value={form.variant_mrp}
+        onChange={(e) =>
+            updateField("variant_mrp", e.target.value)
+        }
+        slotProps={{
+            htmlInput: {
+                min: 0.01,
+                step: 0.01,
+            },
+        }}
+    />
 
-                <Grid size={{ xs: 12, md: 6 }}>
-                    <TextField
-                        fullWidth
-                        label="Discount (%)"
-                        value={form.variant_discount_percentage}
-                        slotProps={{
-    input: {
-        readOnly: true
-    }
-}}
-                    />
-                </Grid>
+    <TextField
+        fullWidth
+        required
+        type="number"
+        label="Sale Price (₹)"
+        value={form.variant_sale_price}
+        onChange={(e) =>
+            updateField("variant_sale_price", e.target.value)
+        }
+        slotProps={{
+            htmlInput: {
+                min: 0,
+                step: 0.01,
+            },
+        }}
+    />
+
+    <TextField
+        fullWidth
+        type="number"
+        label="Discount (%)"
+        value={form.variant_discount_percentage}
+        onChange={(e) =>
+            updateField("variant_discount_percentage", e.target.value)
+        }
+        slotProps={{
+            htmlInput: {
+                min: 0,
+                max: 100,
+                step: 0.01,
+            },
+        }}
+    />
+</Box>
+
 
                 <Grid size={{ xs: 12, md: 6 }}>
                     <TextField

@@ -24,6 +24,7 @@ const Cart = () => {
 
     return (
         
+        
         <div className="jc-cart-page">
 
             <div className="jc-cart-header">
@@ -85,17 +86,14 @@ const Cart = () => {
 
                                     <button
                                         type="button"
-                                        disabled={item.quantity >= item.stock}
-                                        onClick={() =>
-                                            updateQuantity(
-                                                item.productId,
-                                                item.variantId,
-                                                Math.min(
-                                                    item.stock,
-                                                    item.quantity + 1
-                                                )
-                                            )
-                                        }
+                                        disabled={false}
+onClick={() =>
+    updateQuantity(
+        item.productId,
+        item.variantId,
+        item.quantity + 1
+    )
+}
                                     >
                                         +
                                     </button>

@@ -180,35 +180,63 @@ const ProductInformation = ({
         }
     };
 
-    const updateField = (field, value) => {
-        setForm((previous) => {
-            const updated = {
-                ...previous,
-                [field]: value
-            };
 
-            if (field === "mrp" || field === "sale_price") {
-                const mrp = Number(updated.mrp);
-                const salePrice = Number(updated.sale_price);
 
-                if (
-                    updated.mrp !== "" &&
-                    updated.sale_price !== "" &&
-                    mrp > 0 &&
-                    salePrice > 0 &&
-                    salePrice <= mrp
-                ) {
-                    updated.discount_percentage = (
-                        ((mrp - salePrice) / mrp) * 100
-                    ).toFixed(2);
-                } else {
-                    updated.discount_percentage = "";
-                }
+const updateField = (field, value) => {
+    setForm((previous) => {
+        const updated = {
+            ...previous,
+            [field]: value,
+        };
+
+        const mrp = Number(updated.mrp);
+
+        // MRP + Sale Price → Calculate Discount
+        if (field === "mrp" || field === "sale_price") {
+            const salePrice = Number(updated.sale_price);
+
+            if (
+                updated.mrp !== "" &&
+                updated.sale_price !== "" &&
+                mrp > 0 &&
+                salePrice >= 0 &&
+                salePrice <= mrp
+            ) {
+                updated.discount_percentage = (
+                    ((mrp - salePrice) / mrp) * 100
+                ).toFixed(2);
+            } else {
+                updated.discount_percentage = "";
             }
+        }
 
-            return updated;
-        });
-    };
+        // MRP + Discount → Calculate Sale Price
+        if (field === "mrp" || field === "discount_percentage") {
+            const discount = Number(updated.discount_percentage);
+
+            if (
+                updated.mrp !== "" &&
+                updated.discount_percentage !== "" &&
+                mrp > 0 &&
+                discount >= 0 &&
+                discount <= 100
+            ) {
+                updated.sale_price = (
+                    mrp - (mrp * discount) / 100
+                ).toFixed(2);
+            } else if (
+                field === "discount_percentage" ||
+                updated.mrp === ""
+            ) {
+                updated.sale_price = "";
+            }
+        }
+
+        return updated;
+    });
+};
+
+
 
     const handleCategoryChange = (selection) => {
         setForm((previous) => ({
@@ -516,62 +544,62 @@ onSaved?.(productId ?? null, savedData);
                   the backend so all pricing belongs to individual variants.
                 */}
 
-                <Box className="jc-form-section jc-legacy-pricing">
 
-                    <div className="jc-form-section-heading">
-                        <span className="jc-form-step">05</span>
 
-                        <div>
-                            <h3>Temporary Product Pricing</h3>
-                            <p>
-                                Required by the current backend. Variant-specific
-                                pricing will be managed separately.
-                            </p>
-                        </div>
-                    </div>
-<Grid container spacing={2} className="jc-pricing-grid">
-    <Grid size={{ xs: 12, sm: 6 }}>
-        <TextField
-            fullWidth
-            type="number"
-            label="Temporary Product MRP (₹)"
-            value={form.mrp}
-            onChange={(e) => updateField("mrp", e.target.value)}
-            slotProps={{
-                htmlInput: {
-                    min: 0,
-                    step: 0.01
-                }
-            }}
-        />
-    </Grid>
+<Box className="jc-form-section jc-legacy-pricing">
 
-    <Grid size={{ xs: 12, sm: 6 }}>
-        <TextField
-            fullWidth
-            type="number"
-            label="Temporary Product Sale Price (₹)"
-            value={form.sale_price}
-            onChange={(e) => updateField("sale_price", e.target.value)}
-            slotProps={{
-                htmlInput: {
-                    min: 0,
-                    step: 0.01
-                }
-            }}
-        />
-    </Grid>
+    <div className="jc-form-section-heading">
+        <span className="jc-form-step">05</span>
 
-    <Grid size={{ xs: 12 }}>
-        <Typography color="text.secondary" variant="body2">
-            Calculated discount:{" "}
-            {form.discount_percentage
-                ? `${form.discount_percentage}%`
-                : "—"}
-        </Typography>
-    </Grid>
-</Grid>
-                </Box>
+        <div>
+            <h3>Product Pricing</h3>
+            <p>
+                Enter MRP and either Sale Price or Discount.
+                The remaining field calculates automatically.
+            </p>
+        </div>
+    </div>
+
+
+<Box
+    sx={{
+        display: "grid",
+        gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+        gap: 2,
+        width: "100%",
+    }}
+>
+    <TextField
+        fullWidth
+        type="number"
+        label="MRP (₹)"
+        value={form.mrp}
+        onChange={(e) => updateField("mrp", e.target.value)}
+    />
+
+    <TextField
+        fullWidth
+        type="number"
+        label="Sale Price (₹)"
+        value={form.sale_price}
+        onChange={(e) => updateField("sale_price", e.target.value)}
+    />
+
+    <TextField
+        fullWidth
+        type="number"
+        label="Discount (%)"
+        value={form.discount_percentage}
+        onChange={(e) => updateField("discount_percentage", e.target.value)}
+    />
+</Box>
+
+
+
+
+</Box>
+
+
 
                 <Box className="jc-product-form-actions">
 

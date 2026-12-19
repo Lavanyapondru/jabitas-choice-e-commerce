@@ -1,0 +1,127 @@
+
+.privacy-policy-page {
+  background: #f8f4ed;
+  color: #45202b;
+  min-height: 100vh;
+}
+
+.privacy-policy-hero {
+  text-align: center;
+  padding: 65px 20px 55px;
+  background: linear-gradient(135deg, #fff9ef, #f2e6d5);
+}
+
+.privacy-eyebrow {
+  color: #9b7540;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.privacy-policy-hero h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  color: #641b32;
+  margin: 15px 0;
+  font-family: Georgia, serif;
+}
+
+.privacy-policy-hero p {
+  max-width: 650px;
+  margin: auto;
+  color: #806b68;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.privacy-policy-content {
+  max-width: 1000px;
+  margin: 45px auto;
+  padding: 45px 55px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(69, 16, 34, 0.06);
+}
+
+.privacy-updated {
+  color: #9a827d;
+  font-size: 13px;
+  border-bottom: 1px solid #eee5dc;
+  padding-bottom: 20px;
+}
+
+.privacy-policy-content p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #65525a;
+  margin-bottom: 18px;
+}
+
+.privacy-policy-content h2 {
+  font-size: 21px;
+  color: #641b32;
+  margin-top: 32px;
+  margin-bottom: 15px;
+  font-family: Georgia, serif;
+}
+
+.privacy-policy-content h3 {
+  font-size: 16px;
+  color: #8e2945;
+  margin-top: 22px;
+  margin-bottom: 10px;
+}
+
+.privacy-policy-content ul {
+  padding-left: 22px;
+  margin-bottom: 20px;
+}
+
+.privacy-policy-content li {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #65525a;
+  margin-bottom: 5px;
+}
+
+.privacy-contact-card {
+  background: #fff9ef;
+  border-left: 4px solid #d4af57;
+  padding: 20px 25px;
+  margin-top: 25px;
+  border-radius: 6px;
+}
+
+.privacy-contact-card p {
+  margin-bottom: 8px;
+}
+
+.privacy-policy-content a {
+  color: #8e2945;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.privacy-policy-content a:hover {
+  color: #d4af57;
+}
+
+.privacy-policy-note {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #eee5dc;
+}
+
+@media (max-width: 768px) {
+  .privacy-policy-hero {
+    padding: 45px 20px;
+  }
+
+  .privacy-policy-content {
+    margin: 25px 15px;
+    padding: 30px 22px;
+  }
+
+  .privacy-policy-content h2 {
+    font-size: 19px;
+  }
+}

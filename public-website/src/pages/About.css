@@ -1,0 +1,883 @@
+
+/* =========================================
+   JABITA'S CHOICE - ABOUT PAGE
+========================================= */
+
+.jc-about {
+    --jc-maroon: #641B32;
+    --jc-burgundy: #8E2945;
+    --jc-dark-maroon: #451022;
+    --jc-gold: #D4AF57;
+    --jc-light-gold: #F4D77C;
+    --jc-ivory: #FFF9EF;
+    --jc-background: #F8F4ED;
+    --jc-text: #45202B;
+    --jc-muted: #9A827D;
+
+    background: var(--jc-background);
+    color: var(--jc-text);
+    overflow: hidden;
+    font-family: inherit;
+}
+
+.jc-about img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.jc-about img:hover {
+    transform: scale(1.045);
+}
+
+.about-eyebrow {
+    display: inline-block;
+    color: var(--jc-gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+/* HERO */
+
+.about-hero {
+    min-height: 650px;
+    padding: 90px 8%;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 65px;
+    position: relative;
+    background: var(--jc-ivory);
+}
+
+.about-hero-content {
+    position: relative;
+    z-index: 2;
+    animation: aboutFadeUp 1s ease both;
+}
+
+.about-hero-content h1 {
+    font-size: clamp(38px, 5vw, 68px);
+    line-height: 1.16;
+    font-weight: 500;
+    color: var(--jc-dark-maroon);
+    margin: 0 0 25px;
+}
+
+.about-hero-content h1 span {
+    color: var(--jc-burgundy);
+    font-style: italic;
+}
+
+.about-hero-content p {
+    max-width: 490px;
+    line-height: 1.9;
+    font-size: 16px;
+    color: var(--jc-muted);
+    margin-bottom: 35px;
+}
+
+.about-hero-btn,
+.about-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    background: var(--jc-maroon);
+    color: white;
+    text-decoration: none;
+    padding: 16px 28px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    transition: all 0.35s ease;
+}
+
+.about-hero-btn span,
+.about-cta-btn span {
+    color: var(--jc-light-gold);
+    font-size: 19px;
+}
+
+.about-hero-btn:hover,
+.about-cta-btn:hover {
+    background: var(--jc-gold);
+    color: var(--jc-dark-maroon);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(100, 27, 50, 0.15);
+}
+
+.about-hero-image {
+    height: 500px;
+    position: relative;
+    overflow: hidden;
+    animation: aboutFadeIn 1.2s ease both;
+}
+
+.about-hero-image img {
+    object-position: center;
+}
+
+.about-image-caption {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    right: 25px;
+    padding: 22px;
+    background: rgba(69, 16, 34, 0.83);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.about-image-caption span {
+    color: var(--jc-light-gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.about-image-caption strong {
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.about-hero-decoration {
+    position: absolute;
+    right: 4%;
+    top: 3%;
+    font-size: 230px;
+    color: rgba(212, 175, 87, 0.07);
+    font-family: Georgia, serif;
+    pointer-events: none;
+}
+
+/* STORY */
+
+.about-story {
+    padding: 110px 9%;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 100px;
+}
+
+.about-story-image {
+    height: 520px;
+    overflow: hidden;
+    position: relative;
+}
+
+.about-story-image img {
+    object-position: center;
+}
+
+.about-story-content h2,
+.about-purpose-heading h2 {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--jc-dark-maroon);
+    margin: 0 0 25px;
+}
+
+.about-story-content h2 span,
+.about-purpose-heading h2 span {
+    color: var(--jc-burgundy);
+    font-style: italic;
+}
+
+.about-gold-line {
+    width: 65px;
+    height: 3px;
+    background: var(--jc-gold);
+    margin-bottom: 28px;
+    transition: width 0.5s ease;
+}
+
+.about-story-content:hover .about-gold-line {
+    width: 110px;
+}
+
+.about-story-content p {
+    font-size: 15px;
+    color: var(--jc-muted);
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.about-text-link {
+    display: inline-flex;
+    gap: 15px;
+    align-items: center;
+    margin-top: 18px;
+    text-decoration: none;
+    color: var(--jc-maroon);
+    font-size: 14px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--jc-gold);
+    padding-bottom: 8px;
+    transition: all 0.3s ease;
+}
+
+.about-text-link:hover {
+    color: var(--jc-gold);
+    gap: 22px;
+}
+
+/* MISSION / VISION */
+
+.about-purpose {
+    background: var(--jc-dark-maroon);
+    padding: 100px 9%;
+}
+
+.about-purpose-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 60px;
+}
+
+.about-purpose-heading h2 {
+    color: var(--jc-ivory);
+}
+
+.about-purpose-heading p {
+    color: #D8C4C7;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.about-purpose-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.about-purpose-card {
+    padding: 45px;
+    background: var(--jc-ivory);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.about-purpose-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.18);
+}
+
+.vision-card {
+    background: #F1E5D4;
+}
+
+.about-card-number {
+    position: absolute;
+    right: 25px;
+    top: 15px;
+    font-size: 60px;
+    color: rgba(100, 27, 50, 0.08);
+    font-family: Georgia, serif;
+}
+
+.about-card-icon {
+    color: var(--jc-gold);
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.about-purpose-card h3 {
+    font-size: 28px;
+    color: var(--jc-maroon);
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.about-purpose-card p {
+    color: var(--jc-muted);
+    font-size: 15px;
+    line-height: 1.9;
+    min-height: 110px;
+}
+
+.about-card-bottom {
+    color: var(--jc-gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 25px;
+}
+
+/* PHILOSOPHY */
+
+.about-philosophy {
+    padding: 110px 9%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 75px;
+    align-items: center;
+}
+
+.about-philosophy-content h2 {
+    font-size: clamp(35px, 4vw, 52px);
+    color: var(--jc-dark-maroon);
+    line-height: 1.3;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+.about-philosophy-content h2 span {
+    font-style: italic;
+    color: var(--jc-burgundy);
+}
+
+.about-philosophy-content p {
+    color: var(--jc-muted);
+    line-height: 1.9;
+    font-size: 15px;
+    max-width: 500px;
+}
+
+.about-philosophy-image {
+    height: 460px;
+    overflow: hidden;
+}
+
+/* VALUES */
+
+.about-values {
+    padding: 90px 9%;
+    background: #EFE5D9;
+}
+
+.about-values .about-purpose-heading h2 {
+    color: var(--jc-dark-maroon);
+}
+
+.about-values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.about-value-item {
+    text-align: center;
+    padding: 40px 25px;
+    transition: transform 0.35s ease;
+}
+
+.about-value-item:hover {
+    transform: translateY(-8px);
+}
+
+.about-value-item > span {
+    font-size: 40px;
+    color: var(--jc-gold);
+    display: inline-block;
+    transition: transform 0.4s ease;
+}
+
+.about-value-item:hover > span {
+    transform: rotate(15deg) scale(1.2);
+}
+
+.about-value-item h3 {
+    font-size: 22px;
+    color: var(--jc-maroon);
+    font-weight: 500;
+    margin: 20px 0 12px;
+}
+
+.about-value-item p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--jc-muted);
+}
+
+/* FINAL CTA */
+
+.about-cta {
+    background: var(--jc-maroon);
+    color: white;
+    padding: 100px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.about-cta .about-eyebrow {
+    color: var(--jc-light-gold);
+}
+
+.about-cta h2 {
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 500;
+    line-height: 1.25;
+    margin: 15px 0 25px;
+}
+
+.about-cta h2 span {
+    color: var(--jc-light-gold);
+    font-style: italic;
+}
+
+.about-cta p {
+    color: #E4D4D7;
+    font-size: 15px;
+    margin-bottom: 35px;
+}
+
+.about-cta-btn {
+    background: var(--jc-gold);
+    color: var(--jc-dark-maroon);
+}
+
+.about-cta-btn span {
+    color: var(--jc-dark-maroon);
+}
+
+.about-cta-btn:hover {
+    background: var(--jc-ivory);
+}
+
+.about-cta-decoration {
+    position: absolute;
+    left: 5%;
+    bottom: -100px;
+    font-size: 300px;
+    font-family: Georgia, serif;
+    color: rgba(255, 255, 255, 0.04);
+    pointer-events: none;
+}
+
+/* ANIMATIONS */
+
+@keyframes aboutFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes aboutFadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 992px) {
+    .about-hero {
+        padding: 70px 6%;
+        gap: 35px;
+    }
+
+    .about-hero-image {
+        height: 420px;
+    }
+
+    .about-story {
+        gap: 45px;
+        padding: 80px 6%;
+    }
+
+    .about-story-image {
+        height: 450px;
+    }
+
+    .about-purpose,
+    .about-philosophy,
+    .about-values {
+        padding: 80px 6%;
+    }
+
+    .about-philosophy {
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-hero {
+        grid-template-columns: 1fr;
+        padding: 65px 6%;
+        gap: 40px;
+    }
+
+    .about-hero-image {
+        height: 400px;
+    }
+
+    .about-story,
+    .about-philosophy {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 70px 6%;
+    }
+
+    .about-story-image {
+        height: 400px;
+    }
+
+    .about-purpose-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-values-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .about-purpose-card {
+        padding: 35px;
+    }
+
+    .about-purpose-card p {
+        min-height: auto;
+    }
+
+    .about-philosophy-image {
+        height: 380px;
+    }
+
+    .about-cta {
+        padding: 75px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-hero-content h1 {
+        font-size: 39px;
+    }
+
+    .about-hero-image {
+        height: 330px;
+    }
+
+    .about-story-image {
+        height: 330px;
+    }
+
+    .about-purpose-card {
+        padding: 30px 25px;
+    }
+
+    .about-philosophy-image {
+        height: 300px;
+    }
+
+    .about-eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .jc-about *,
+    .jc-about *::before,
+    .jc-about *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =========================================
+   ABOUT PAGE - LIGHT PREMIUM THEME
+========================================= */
+
+/* Compact section spacing */
+.about-hero {
+    padding: 65px 7%;
+    min-height: 550px;
+    gap: 45px;
+}
+
+.about-hero-image {
+    height: 420px;
+}
+
+.about-story {
+    padding: 65px 7%;
+    gap: 65px;
+}
+
+.about-story-image {
+    height: 420px;
+}
+
+/* Mission and Vision - Light Cards */
+.about-purpose {
+    background: #F3EAE0;
+    padding: 65px 7%;
+}
+
+.about-purpose-heading {
+    margin-bottom: 35px;
+}
+
+.about-purpose-heading h2 {
+    color: var(--jc-dark-maroon);
+}
+
+.about-purpose-heading p {
+    color: var(--jc-muted);
+}
+
+.about-purpose-grid {
+    gap: 22px;
+}
+
+.about-purpose-card,
+.vision-card {
+    background: #FFF9EF;
+    border: 1px solid rgba(212, 175, 87, 0.25);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(69, 16, 34, 0.04);
+}
+
+.about-purpose-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(69, 16, 34, 0.10);
+}
+
+.about-purpose-card h3 {
+    color: var(--jc-maroon);
+    font-size: 24px;
+}
+
+.about-purpose-card p {
+    min-height: auto;
+    margin-bottom: 15px;
+}
+
+.about-card-number {
+    color: rgba(100, 27, 50, 0.08);
+}
+
+/* Fashion Philosophy */
+.about-philosophy {
+    padding: 65px 7%;
+    gap: 50px;
+}
+
+.about-philosophy-image {
+    height: 380px;
+}
+
+/* Why You'll Love Our Style - Compact Cards */
+.about-values {
+    background: #FFF9EF;
+    padding: 65px 7%;
+}
+
+.about-values .about-purpose-heading {
+    margin-bottom: 35px;
+}
+
+.about-values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.about-value-item {
+    background: #F5EDE3;
+    border: 1px solid rgba(212, 175, 87, 0.25);
+    border-radius: 8px;
+    padding: 30px 22px;
+    min-height: 200px;
+    box-shadow: 0 5px 18px rgba(69, 16, 34, 0.04);
+    transition: all 0.35s ease;
+}
+
+.about-value-item:hover {
+    background: #FFFFFF;
+    border-color: var(--jc-gold);
+    box-shadow: 0 12px 28px rgba(69, 16, 34, 0.10);
+    transform: translateY(-6px);
+}
+
+.about-value-item > span {
+    color: var(--jc-gold);
+    font-size: 32px;
+}
+
+.about-value-item h3 {
+    font-size: 20px;
+    margin: 15px 0 10px;
+}
+
+.about-value-item p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Final CTA - Light Background */
+.about-cta {
+    background: #F3EAE0;
+    color: var(--jc-dark-maroon);
+    padding: 65px 20px;
+}
+
+.about-cta .about-eyebrow {
+    color: var(--jc-burgundy);
+}
+
+.about-cta h2 {
+    color: var(--jc-dark-maroon);
+    margin: 10px 0 18px;
+}
+
+.about-cta h2 span {
+    color: var(--jc-burgundy);
+}
+
+.about-cta p {
+    color: var(--jc-muted);
+    margin-bottom: 25px;
+}
+
+.about-cta-btn {
+    background: var(--jc-maroon);
+    color: white;
+    border-radius: 4px;
+}
+
+.about-cta-btn span {
+    color: var(--jc-light-gold);
+}
+
+.about-cta-decoration {
+    color: rgba(100, 27, 50, 0.04);
+}
+
+/* Responsive Cards */
+@media (max-width: 768px) {
+    .about-hero,
+    .about-story,
+    .about-philosophy,
+    .about-purpose,
+    .about-values {
+        padding: 45px 6%;
+    }
+
+    .about-values-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .about-value-item {
+        min-height: auto;
+        padding: 25px;
+    }
+
+    .about-purpose-grid {
+        gap: 15px;
+    }
+
+    .about-purpose-card {
+        padding: 25px;
+    }
+
+    .about-cta {
+        padding: 50px 20px;
+    }
+}
+.about-values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 28px;
+}
+
+.about-value-item {
+    background: #F5EDE3;
+    border: 1px solid #D4AF5735;
+    overflow: hidden;
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.about-value-item:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 28px rgba(69, 32, 43, 0.12);
+}
+
+.about-value-image {
+    height: 500px;
+    overflow: hidden;
+    position: relative;
+}
+
+.about-value-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.about-value-item:hover .about-value-image img {
+    transform: scale(1.07);
+}
+
+.about-value-image span {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: #FFF9EF;
+    color: #641B32;
+    padding: 6px 12px;
+    font-size: 11px;
+}
+
+.about-value-content {
+    padding: 18px 20px;
+}
+
+.about-value-content h3 {
+    font-size: 19px;
+    font-weight: 500;
+    color: #641B32;
+    margin-bottom: 7px;
+}
+
+.about-value-content p {
+    font-size: 12px;
+    color: #88777A;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .about-values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-value-image {
+        height: 190px;
+    }
+}
+
+@media (max-width: 520px) {
+    .about-values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-value-image {
+        height: 250px;
+    }
+}

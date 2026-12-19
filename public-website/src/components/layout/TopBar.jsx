@@ -19,29 +19,32 @@ function TopBar() {
           </a>
         </div>
 
-        <div className="topbar-actions">
-          <a href="/login">
-            <UserRound size={16} />
-            Login / Sign Up
-          </a>
+
+<div className="topbar-actions">
+    <Link to="/login" className="topbar-action">
+        <UserRound size={16} />
+        <span>Login / Sign Up</span>
+    </Link>
 
 
-<Link to="/cart" className="jc-navbar-cart">
-    <i className="bi bi-bag"></i>
 
-    {cartCount > 0 && (
-        <span className="jc-cart-badge">
-            {cartCount}
-        </span>
-    )}
+    <Link to="/track-order" className="topbar-action">
+        <Truck size={18} />
+        <span>Track Order</span>
+    </Link>
+        <Link to="/cart" className="topbar-action topbar-cart">
+        <i className="bi bi-bag"></i>
 
-    <span className="cart-label">Cart</span>
-</Link>
-          <a href="/track-order">
-            <Truck size={18} />
-            Track Order
-          </a>
-        </div>
+        {cartCount > 0 && (
+            <span className="jc-cart-badge">
+                {cartCount}
+            </span>
+        )}
+
+        <span>Cart</span>
+    </Link>
+</div>
+
 
       </div>
     </div>

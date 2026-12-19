@@ -45,175 +45,182 @@ const AddProduct = ({ productId = null, onClose, onSaved }) => {
   const getResponseId = (response) =>
     response?.data?.data?.id ?? response?.data?.id ?? null;
 
-  const handleFinalSave = async () => {
+
+const handleFinalSave = async () => {
     setError("");
     setSuccess("");
 
+    if (!productData?.category_id) {
+        setError("Please select a main category.");
+        setActiveTab(0);
+        return;
+    }
+
     if (!productData?.product_title || !productData?.product_code) {
-      setError("Please complete Product Information.");
-      setActiveTab(0);
-      return;
+        setError("Please complete Product Information.");
+        setActiveTab(0);
+        return;
     }
 
     if (!mainImages.length) {
-      setError("Please add at least one main product image.");
-      setActiveTab(0);
-      return;
+        setError("Please add at least one main product image.");
+        setActiveTab(0);
+        return;
     }
 
-    if (!variants.length) {
-      setError("Please add at least one product variant.");
-      setActiveTab(1);
-      return;
-    }
-
+    // Variants are optional.
+    // Validate only if the admin has added variants.
     const invalidVariant = variants.find(
-      (variant) =>
-        !variant.variant_sku ||
-        !variant.variant_mrp ||
-        !variant.variant_sale_price ||
-        !variant.images?.length
+        (variant) =>
+            !variant.variant_sku ||
+            !variant.variant_mrp ||
+            !variant.variant_sale_price ||
+            !variant.images?.length
     );
 
     if (invalidVariant) {
-      setError(
-        "Every variant must have a SKU, valid pricing, and at least one image."
-      );
-      setActiveTab(1);
-      return;
+        setError(
+            "Every added variant must have a SKU, valid pricing, and at least one image."
+        );
+        setActiveTab(1);
+        return;
     }
 
     let createdProductId = savedProductId;
     let currentStep = "Creating product";
 
     try {
-      setSaving(true);
+        setSaving(true);
 
-      // 1. Create the parent product.
-      if (!createdProductId) {
-        const productPayload = {
-          category_id: productData.category_id,
-          product_title: productData.product_title,
-          product_code: productData.product_code,
-          description: productData.description || "",
-          mrp: Number(productData.mrp),
-          sale_price: Number(productData.sale_price),
-          discount_percentage: Number(
-            productData.discount_percentage || 0
-          ),
-          pricing_mode: productData.pricing_mode,
-          is_bestseller: Boolean(productData.is_bestseller),
-          is_buy_one_get_one: Boolean(
-            productData.is_buy_one_get_one
-          ),
-          is_featured: Boolean(productData.is_featured),
-          is_new_arrival: Boolean(productData.is_new_arrival),
-          status: productData.status || "draft",
-        };
-
-        const productResponse = await createProduct(productPayload);
-
-        createdProductId = getResponseId(productResponse);
-
+        // 1. Create parent product.
         if (!createdProductId) {
-          throw new Error(
-            "Product was submitted, but the server did not return a product ID."
-          );
+            const productPayload = {
+                category_id: productData.category_id,
+                product_title: productData.product_title,
+                product_code: productData.product_code,
+                description: productData.description || "",
+                mrp: Number(productData.mrp),
+                sale_price: Number(productData.sale_price),
+                discount_percentage: Number(
+                    productData.discount_percentage || 0
+                ),
+                pricing_mode: productData.pricing_mode,
+                is_bestseller: Boolean(productData.is_bestseller),
+                is_buy_one_get_one: Boolean(
+                    productData.is_buy_one_get_one
+                ),
+                is_featured: Boolean(productData.is_featured),
+                is_new_arrival: Boolean(productData.is_new_arrival),
+                status: productData.status || "draft",
+            };
+
+            const productResponse = await createProduct(productPayload);
+
+            createdProductId = getResponseId(productResponse);
+
+            if (!createdProductId) {
+                throw new Error(
+                    "Product was submitted, but the server did not return a product ID."
+                );
+            }
+
+            setSavedProductId(createdProductId);
         }
 
-        setSavedProductId(createdProductId);
-      }
+        // 2. Upload main product images.
+        currentStep = "Uploading main product images";
 
-      // 2. Upload main product gallery.
-      currentStep = "Uploading main product images";
+        const mainFiles = mainImages
+            .map((image) => image.file)
+            .filter(Boolean);
 
-      const mainFiles = mainImages
-        .map((image) => image.file)
-        .filter(Boolean);
+        if (mainFiles.length) {
+            await uploadProductImages(createdProductId, mainFiles);
+        }
 
-      if (mainFiles.length) {
-        await uploadProductImages(createdProductId, mainFiles);
-      }
+        // 3. Create variants only if the admin added them.
+        for (let index = 0; index < variants.length; index++) {
+            const variant = variants[index];
 
-      // 3. Create each variant and upload its gallery.
-      for (let index = 0; index < variants.length; index++) {
-        const variant = variants[index];
+            currentStep = `Creating variant ${index + 1}`;
 
-        currentStep = `Creating variant ${index + 1}`;
+            const variantPayload = {
+                product_name: variant.product_name,
+                description: variant.description || "",
+                color_name: variant.color_name,
+                color_code: variant.color_code,
+                variant_sku: variant.variant_sku,
+                stock_quantity: Number(variant.stock_quantity),
+                variant_mrp: Number(variant.variant_mrp),
+                variant_sale_price: Number(variant.variant_sale_price),
+                variant_discount_percentage: Number(
+                    variant.variant_discount_percentage || 0
+                ),
+                status: variant.status || "active",
+            };
 
-const variantPayload = {
-    product_name: variant.product_name,
-    description: variant.description || "",
-    color_name: variant.color_name,
-    color_code: variant.color_code,
-    variant_sku: variant.variant_sku,
-    stock_quantity: Number(variant.stock_quantity),
-    variant_mrp: Number(variant.variant_mrp),
-    variant_sale_price: Number(variant.variant_sale_price),
-    variant_discount_percentage: Number(
-        variant.variant_discount_percentage || 0
-    ),
-    status: variant.status || "active"
-};
+            const variantResponse = await createProductVariant(
+                createdProductId,
+                variantPayload
+            );
 
-        const variantResponse = await createProductVariant(
-          createdProductId,
-          variantPayload
+            const createdVariantId = getResponseId(variantResponse);
+
+            if (!createdVariantId) {
+                throw new Error(
+                    `Variant ${index + 1} was submitted, but the server did not return a variant ID.`
+                );
+            }
+
+            // 4. Upload variant images.
+            currentStep = `Uploading images for variant ${index + 1}`;
+
+            const variantFiles = (variant.images || [])
+                .map((image) => image.file)
+                .filter(Boolean);
+
+            if (variantFiles.length) {
+                await uploadVariantImages(
+                    createdProductId,
+                    createdVariantId,
+                    variantFiles
+                );
+            }
+        }
+
+        setSuccess(
+            variants.length > 0
+                ? "Product, variants, and images saved successfully."
+                : "Product and main images saved successfully. No variants added."
         );
 
-        const createdVariantId = getResponseId(variantResponse);
-
-        if (!createdVariantId) {
-          throw new Error(
-            `Variant ${index + 1} was submitted, but the server did not return a variant ID.`
-          );
+        if (onSaved) {
+            await onSaved(createdProductId);
         }
 
-        // 4. Upload images belonging to this variant.
-        currentStep = `Uploading images for variant ${index + 1}`;
-
-        const variantFiles = (variant.images || [])
-          .map((image) => image.file)
-          .filter(Boolean);
-
-        if (variantFiles.length) {
-          await uploadVariantImages(
-            createdProductId,
-            createdVariantId,
-            variantFiles
-          );
+        if (onClose) {
+            onClose();
         }
-      }
-
-      setSuccess("Product, variants, and images saved successfully.");
-
-      // Notify ProductManagement to refresh its product list.
-      if (onSaved) {
-        await onSaved(createdProductId);
-      }
-
-      if (onClose) {
-        onClose();
-      }
     } catch (err) {
-      console.error("Final product save error:", err);
+        console.error("Final product save error:", err);
 
-      const serverMessage =
-        err?.response?.data?.message || err?.message;
+        const serverMessage =
+            err?.response?.data?.message || err?.message;
 
-      setError(
-        `${currentStep} failed. ${
-          serverMessage || "Please try again."
-        }${
-          createdProductId
-            ? ` Product ID: ${createdProductId}.`
-            : ""
-        }`
-      );
+        setError(
+            `${currentStep} failed. ${
+                serverMessage || "Please try again."
+            }${
+                createdProductId
+                    ? ` Product ID: ${createdProductId}.`
+                    : ""
+            }`
+        );
     } finally {
-      setSaving(false);
+        setSaving(false);
     }
-  };
+};
+
 
   return (
    <Box className="add-product-page">

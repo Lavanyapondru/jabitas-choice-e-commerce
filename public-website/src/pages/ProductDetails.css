@@ -132,6 +132,7 @@
     font-size: 32px;
     line-height: 1.35;
     margin: 12px 0 20px;
+    text-transform: capitalize;
 }
 
 .jc-details-price {
@@ -1206,5 +1207,54 @@
         flex: 0 0 68px;
         width: 68px;
         height: 78px;
+    }
+}
+/* Back Button */
+.jc-details-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    margin-bottom: 25px;
+
+    background: linear-gradient(135deg, #641B32, #8E2945);
+    color: #F4D77C;
+
+    border: 1px solid #D4AF57;
+    border-radius: 30px;
+
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+.jc-details-back:hover {
+    background: linear-gradient(135deg, #D4AF57, #F4D77C);
+    color: #641B32;
+
+    border-color: #641B32;
+    transform: translateX(-4px);
+
+    box-shadow: 0 5px 15px rgba(100, 27, 50, 0.15);
+}
+
+/* Focus */
+.jc-details-back:focus-visible {
+    outline: 2px solid #D4AF57;
+    outline-offset: 4px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 576px) {
+    .jc-details-back {
+        padding: 8px 18px;
+        font-size: 13px;
+        margin-bottom: 18px;
     }
 }

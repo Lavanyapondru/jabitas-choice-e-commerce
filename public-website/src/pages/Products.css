@@ -5,7 +5,7 @@
 
 .jc-products-page {
     min-height: 100vh;
-    padding: 75px 5%;
+    padding: 15px 5%;
     background: var(--jc-ivory, #FFF9EF);
 }
 
@@ -1020,7 +1020,7 @@
     font-size: 14px;
 }
 .jc-products-back {
-    margin-bottom: 25px;
+    margin-bottom: 5px;
 }
 
 .jc-back-home-btn {

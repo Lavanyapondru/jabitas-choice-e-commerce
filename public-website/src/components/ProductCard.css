@@ -1159,3 +1159,33 @@
         min-height: 38px;
     }
 }
+/* Product title - single line with ellipsis */
+.jc-product-title {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.4;
+    margin: 0;
+}
+.Toastify__toast {
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 6px 20px rgba(69, 16, 34, 0.15);
+}
+
+.Toastify__toast--success {
+    border-left: 5px solid #D4AF57;
+}
+
+.Toastify__progress-bar--success {
+    background: linear-gradient(90deg, #641B32, #D4AF57);
+}
+
+.Toastify__toast-icon svg {
+    fill: #641B32;
+}

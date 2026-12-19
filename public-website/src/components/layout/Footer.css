@@ -25,12 +25,13 @@
 }
 
 .jc-footer-container {
-    max-width: 1400px;
+    max-width: 1500px;
     margin: auto;
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1.2fr 1.3fr;
-    gap: 45px;
-    padding-bottom: 50px;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr 1.2fr;
+    gap: 30px;
+    padding-bottom: 45px;
+    align-items: start;
 }
 
 /* BRAND */
@@ -224,14 +225,10 @@
    RESPONSIVE DESIGN
 ================================ */
 
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
     .jc-footer-container {
-        grid-template-columns: 1.4fr 1fr 1fr;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 35px;
-    }
-
-    .jc-footer-contact {
-        grid-column: 2 / 4;
     }
 }
 
@@ -242,7 +239,7 @@
 
     .jc-footer-container {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 35px 25px;
+        gap: 30px 25px;
     }
 
     .jc-footer-brand {
@@ -279,25 +276,5 @@
 
     .jc-footer-brand {
         grid-column: 1 / -1;
-    }
-
-    .jc-footer-links h4,
-    .jc-footer-contact h4 {
-        font-size: 15px;
-    }
-
-    .jc-footer-links a,
-    .jc-footer-contact p,
-    .jc-footer-contact > a {
-        font-size: 12px;
-    }
-
-    .jc-footer-bottom p,
-    .jc-footer-bottom-links a {
-        font-size: 11px;
-    }
-
-    .jc-footer-bottom-links {
-        gap: 12px;
     }
 }
